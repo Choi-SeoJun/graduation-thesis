@@ -29,6 +29,8 @@
 
 ## 현재 결과
 
+2022~2024년 세 종목의 서버 지도학습 검증을 완료했다. 5거래일 시장 변수 로지스틱 회귀 계좌는 9개 종목·연도 중 5개에서 매수 후 보유보다 손실이 작았고, 2023년에는 세 종목 모두 매수 후 보유 수익률을 밑돌았다. 분기 실적을 고정하고 계약 매체를 넓힌 비교에서는 2개에서 수익률이 높아졌고 5개에서 낮아졌으며 2개는 같았다. 2025년은 최종 시험용으로 남겨두었다. [검증 결과와 그림](docs/development-validation.md) · [기본 90개 계좌](research/development_validation.csv) · [매체별 주문 변경](research/development_source_contrasts.csv) · [예측 기간·비용·변수 보조 검증](research/development_sensitivity.csv)
+
 각 종목의 2020~2024년 거래일 **1,231일**에 시장 입력과 출처별 계약 사건, 이투데이 분기 발표 20건을 연결했다. 각 사건의 첫 가용 시각과 종가 판단일을 추적할 수 있다. 아래 자료는 학습 전 입력 점검 결과다. [종목·연도별 집계](docs/pretraining.md) · [사건별 근거](research/contract_source_events.psv) · [계약 뉴스 일별 입력](research/contract_source_daily.csv) · [분기 실적·자료 공백 일별 입력](research/etoday_daily_context.csv)
 
 쌍바닥·쌍봉 규칙은 개발 종가에서 같은 종류의 연속 극점 978쌍, 간격 충족 10쌍, 가격과 목선 조건 충족 2쌍, 최종 돌파 0일이었다. 이 도형을 매매 신호로 쓰기에는 관측 사례가 없어 본실험에서 제외했다. 재현 명령은 개발 시세 복원 후 `python -m research.chart_pattern_screen`이다. [연도별 결과](research/chart_pattern_counts.psv) · [종목별 단계 집계](research/chart_pattern_funnel.psv)
