@@ -29,7 +29,9 @@
 
 ## 현재 결과
 
-2022~2024년 세 종목의 서버 지도학습 검증을 완료했다. 5거래일 시장 변수 로지스틱 회귀 계좌는 9개 종목·연도 중 5개에서 매수 후 보유보다 손실이 작았고, 2023년에는 세 종목 모두 매수 후 보유 수익률을 밑돌았다. 분기 실적을 고정하고 계약 매체를 넓힌 비교에서는 2개에서 수익률이 높아졌고 5개에서 낮아졌으며 2개는 같았다. 2025년은 최종 시험용으로 남겨두었다. [검증 결과와 그림](docs/development-validation.md) · [기본 90개 계좌](research/development_validation.csv) · [매체별 주문 변경](research/development_source_contrasts.csv) · [예측 기간·비용·변수 보조 검증](research/development_sensitivity.csv)
+2025년 최종 시험에서 시장 변수 로지스틱 회귀는 매수 후 보유보다 삼성전자 85.94%p, SK하이닉스 172.91%p, NAVER 47.52%p 낮았다. 랜덤포레스트는 NAVER에서 보유보다 2.73%p 높았다. 계약 출처별 연간 계좌는 뉴스 원자료 대조 후 집계한다. [2025년 종목별 결과와 개발 기간 비교](docs/holdout-2025-results.md) · [최종 시험 사전 기록](docs/holdout-2025-protocol.md)
+
+2022~2024년 세 종목의 서버 지도학습 검증을 완료했다. 5거래일 시장 변수 로지스틱 회귀 계좌는 9개 종목·연도 중 5개에서 매수 후 보유보다 손실이 작았고, 2023년에는 세 종목 모두 매수 후 보유 수익률을 밑돌았다. 분기 실적을 고정하고 계약 매체를 넓힌 비교에서는 2개에서 수익률이 높아졌고 5개에서 낮아졌으며 2개는 같았다. [검증 결과와 그림](docs/development-validation.md) · [기본 90개 계좌](research/development_validation.csv) · [매체별 주문 변경](research/development_source_contrasts.csv) · [예측 기간·비용·변수 보조 검증](research/development_sensitivity.csv)
 
 각 종목의 2020~2024년 거래일 **1,231일**에 시장 입력과 출처별 계약 사건, 이투데이 분기 발표 20건을 연결했다. 각 사건의 첫 가용 시각과 종가 판단일을 추적할 수 있다. 아래 자료는 학습 전 입력 점검 결과다. [종목·연도별 집계](docs/pretraining.md) · [사건별 근거](research/contract_source_events.psv) · [계약 뉴스 일별 입력](research/contract_source_daily.csv) · [분기 실적·자료 공백 일별 입력](research/etoday_daily_context.csv)
 
