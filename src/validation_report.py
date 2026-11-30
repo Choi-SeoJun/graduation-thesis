@@ -31,11 +31,13 @@ def baseline_columns(records, symbol, year):
     return values
 
 
-def validation_cell(year_dir, symbol, year, condition, model, baselines):
+def validation_cell(year_dir, symbol, year, condition, model, baselines, *, expected_days=None):
     path = year_dir / condition / model
     summary = json.loads((path / "summary.json").read_text(encoding="utf-8"))
     diagnostic = json.loads((path / "forecast-diagnostics.json").read_text(encoding="utf-8"))
-    if (diagnostic["horizon"], diagnostic["n"], summary["execution_slippage_bps"]) != (5, FORECAST_DAYS[year], 5):
+    if expected_days is None:
+        expected_days = FORECAST_DAYS[year]
+    if (diagnostic["horizon"], diagnostic["n"], summary["execution_slippage_bps"]) != (5, expected_days, 5):
         raise ValueError(f"Unexpected horizon, evaluation count or execution cost in {path}")
     if any(not 0 <= diagnostic[field] <= 1 for field in DIAGNOSTICS):
         raise ValueError(f"Invalid forecast diagnostic in {path}")

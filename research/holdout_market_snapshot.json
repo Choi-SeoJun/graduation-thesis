@@ -1,0 +1,21 @@
+{
+  "start": "2025-01-02",
+  "end": "2025-12-30",
+  "sessions": 242,
+  "marcap_url": "https://raw.githubusercontent.com/FinanceData/marcap/2a20200bab2a7c2f5f1721d557c5dd2f6e3308e3/data/marcap-2025.parquet",
+  "marcap_sha256": "8d4ad2cc8338e9a3308f8fe302f95dc78457ca51c6f28e76508aeb1a56a4a529",
+  "ohlcv_sha256": {
+    "005930": "b05ff3d54d51ba62fb424804cf4c1530b98b6ee9d1aa099716b0b52ff82753e6",
+    "000660": "a4e27b1b1575d37021a3852343d5e4718da8d61660a57dc66a03bf071b9c12d6",
+    "035420": "c8de7b4c4b9829316454f9a8a48c41f53af2720125d594556b10d4329c3d0144",
+    "KOSPI": "c522c7f39afb851b11915056e3cd2ee0a539a6b4e989a18011931f0cb2bb9a47"
+  },
+  "action_feed_start": "2025-01-01",
+  "action_feed_end_exclusive": "2026-01-01T00:00:00+09:00",
+  "dividend_ex_dates": {
+    "005930": ["2025-03-28", "2025-06-27", "2025-09-29", "2025-12-29"],
+    "000660": ["2025-02-27", "2025-05-29", "2025-08-28", "2025-11-27"],
+    "035420": ["2025-02-27"]
+  },
+  "split_count": {"005930": 0, "000660": 0, "035420": 0}
+}

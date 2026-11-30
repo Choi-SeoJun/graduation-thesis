@@ -5,6 +5,7 @@ from decimal import Decimal
 
 D = Decimal
 TAX = (
+    (date(2025, 12, 29), D(".0020")),
     (date(2024, 12, 27), D(".0015")), (date(2023, 12, 27), D(".0018")),
     (date(2022, 12, 28), D(".0020")), (date(2020, 12, 29), D(".0023")),
     (date(2020, 1, 1), D(".0025")),
@@ -19,7 +20,7 @@ def number(value):
 
 
 def kospi_sell_tax(day):
-    if not 2020 <= day.year <= 2024:
+    if not 2020 <= day.year <= 2025:
         raise ValueError(f"No verified sell-tax rate for {day}")
     return next(rate for start, rate in TAX if start <= day)
 
