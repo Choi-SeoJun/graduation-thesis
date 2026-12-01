@@ -1,0 +1,72 @@
+{
+  "first_run": {
+    "container_type": "archive",
+    "archive_sha256": "8fb85ab4fa986dcb11afde4db15d2b2b0b6043230183941572e1e52a89c99d3d",
+    "logs": {
+      "remote.log": "8b56fc637ed7cbaca7afabfd1d1c812bfe071e3c35b67b31892b46ff83d501bf"
+    },
+    "recorded_training_environment": null,
+    "logged_verified_input_count": 21
+  },
+  "repeat_run": {
+    "container_type": "archive",
+    "archive_sha256": "8fe65df9e88efe3e87ab33610eaccd763a055f378045b7f82e97ede49d4d17c4",
+    "logs": {
+      "repeat.log": "0d8c49ade9434ec50e180f436c9502a965d8311920c7b47835ec85d58b9a8bf6"
+    },
+    "recorded_training_environment": {
+      "python": "3.11.15",
+      "python_compiler": "Clang 22.1.3",
+      "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.39",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit_learn": "1.7.2"
+    },
+    "logged_verified_input_count": null
+  },
+  "files_checked": 561,
+  "accounts_checked": 225,
+  "account_days_checked": 55125,
+  "aggregate_sha256": {
+    "research/development_fqi.csv": [
+      "61665bda51a542cab4bc3ad99c4ecba4e1298c9234bf934aa0c629c6630768f9",
+      "61665bda51a542cab4bc3ad99c4ecba4e1298c9234bf934aa0c629c6630768f9"
+    ],
+    "research/development_fqi_sources.csv": [
+      "e013602cb45e768c7d4f095dcdd2e43321e247a4e44eb8990ebb29c3354e85f2",
+      "e013602cb45e768c7d4f095dcdd2e43321e247a4e44eb8990ebb29c3354e85f2"
+    ],
+    "research/fqi_timing.csv": [
+      "3738d6d2aadf4970b921ce13d2ad1856eb1fd82cee3434fc87d1e33592abdf25",
+      "3738d6d2aadf4970b921ce13d2ad1856eb1fd82cee3434fc87d1e33592abdf25"
+    ]
+  },
+  "content_manifest_sha256": [
+    "378d9e7c3bb873f0d19d8006006db27e85966cb6ad4ee45572190a7bedf2e7c1",
+    "378d9e7c3bb873f0d19d8006006db27e85966cb6ad4ee45572190a7bedf2e7c1"
+  ],
+  "byte_identical": true,
+  "differing_files": [],
+  "accounts_with_difference": {
+    "ledger": 0,
+    "q": 0,
+    "target": 0,
+    "execution": 0,
+    "booked_equity": 0
+  },
+  "account_days_with_difference": {
+    "ledger": 0,
+    "q": 0,
+    "target": 0,
+    "execution": 0,
+    "booked_equity": 0
+  },
+  "changed_cells_by_field": {},
+  "earliest_difference": {},
+  "divergent_accounts": [],
+  "audit_checkout_inputs": {
+    "manifest": "docs/input-fingerprints.json",
+    "verified": 21,
+    "sorted_input_manifest_sha256": "b66d10581ab000fd9bdbf72655a872136535ba017c87c8103fbae11597845159"
+  }
+}

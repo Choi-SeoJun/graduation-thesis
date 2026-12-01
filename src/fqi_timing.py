@@ -12,10 +12,7 @@ from src.server_train import RESULTS, SEEDS, YEARS, greedy
 from src.timing_benchmark import SEED, matched_schedules
 
 
-def evaluate(task):
-    symbol, year, seed = task
-    path = RESULTS / "fqi-daily/paired-observed" / symbol / str(year) / "market" / f"fqi-{seed}" / "ledger.csv"
-    sessions = [s for s in load_sessions(symbol) if s.day.year == year]
+def benchmark_ledger(symbol, year, seed, sessions, path):
     recorded = read(path)
     if [r["day"] for r in recorded] != [s.day.isoformat() for s in sessions]:
         raise ValueError(f"FQI calendar mismatch in {path}")
@@ -30,6 +27,13 @@ def evaluate(task):
     metrics = matched_schedules(sessions, observed, f"{SEED}:fqi:{symbol}:{year}:{seed}")
     return {"symbol": symbol, "validation_year": year, "condition": "market", "policy_seed": seed,
             "reference_ledger_sha256": sha256(path.read_bytes()).hexdigest(), **metrics}
+
+
+def evaluate(task):
+    symbol, year, seed = task
+    path = RESULTS / "fqi-daily/paired-observed" / symbol / str(year) / "market" / f"fqi-{seed}" / "ledger.csv"
+    sessions = [s for s in load_sessions(symbol) if s.day.year == year]
+    return benchmark_ledger(symbol, year, seed, sessions, path)
 
 
 def main():
