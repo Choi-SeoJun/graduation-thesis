@@ -29,6 +29,8 @@
 
 ## 현재 결과
 
+[세 종목의 예측 기간·모델·뉴스 조건별 방향 적중률과 연도별 상세 표](docs/forecast-accuracy.md)
+
 2025년 최종 시험에서 시장 변수 로지스틱 회귀는 매수 후 보유보다 삼성전자 85.94%p, SK하이닉스 172.91%p, NAVER 47.52%p 낮았다. 랜덤포레스트는 NAVER에서 보유보다 2.73%p 높았다. 이투데이 분기 실적을 고정하고 계약 뉴스의 출처를 늘리자 로지스틱 회귀의 순수익률은 삼성전자 −1.01%p, SK하이닉스 −9.83%p, NAVER +3.46%p 달라졌다. 실제 체결은 각각 4일, 6일, 6일 바뀌었다. [2025년 결과와 개발 기간 비교](docs/holdout-2025-results.md) · [30개 계좌](research/holdout_validation.csv) · [출처별 체결 변경과 예측 확률](research/holdout_execution_changes.csv) · [최종 시험 사전 기록](docs/holdout-2025-protocol.md)
 
 2022~2024년 세 종목의 서버 지도학습 검증을 완료했다. 5거래일 시장 변수 로지스틱 회귀 계좌는 9개 종목·연도 중 5개에서 매수 후 보유보다 손실이 작았고, 2023년에는 세 종목 모두 매수 후 보유 수익률을 밑돌았다. 분기 실적을 고정하고 계약 매체를 넓힌 비교에서는 2개에서 수익률이 높아졌고 5개에서 낮아졌으며 2개는 같았다. [검증 결과와 그림](docs/development-validation.md) · [기본 90개 계좌](research/development_validation.csv) · [매체별 주문 변경](research/development_source_contrasts.csv) · [예측 기간·비용·변수 보조 검증](research/development_sensitivity.csv)
