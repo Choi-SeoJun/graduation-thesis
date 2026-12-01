@@ -6,7 +6,7 @@
 
 ## 무엇을 비교하나
 
-[고정 예측 기간 없이 매수·매도 시점을 정하는 강화학습 설계안](docs/rl-trading-design.md)
+[2026년 1~3분기 지도학습 모의운용](docs/forward-2026-results.md) · [고정 보유 기간 없는 강화학습 결과](docs/fqi-development-results.md) · [두 평가의 사전 기준](docs/forward-2026-rl-protocol.md)
 
 **주 비교는 분기 실적을 이투데이로 고정하고 계약 뉴스의 출처만 바꾼 두 계좌다.** 각 종목에서 같은 거래일·모델·비용으로 매수일과 매도일, 거래비용 차감 후 수익률, 최대낙폭의 차이를 계산한다. 같은 계약의 후속 보도는 한 사건으로 묶고, 여러 매체에서 확인되면 먼저 이용할 수 있었던 거래일에 한 번만 반영한다.
 
@@ -27,9 +27,13 @@
 | 2019년 12월 30일 | 당시 코스피 보통주 시가총액 상위 3종목으로 표본 확정 |
 | 2020~2024년 | 2020~2021년부터 학습을 시작해 2022년, 2023년, 2024년을 차례로 검증. 매번 검증 연도보다 앞선 자료로만 학습 |
 | 2025년 | 2020~2024년 자료로 학습한 뒤 고정된 5거래일 예측·매매 규칙으로 242거래일 최종 평가 완료 |
-| 2026년 | 연구 자료로 사용하지 않음 |
+| 2026년 1~3분기 | 2025년까지 만기가 도래한 정답으로 지도학습 모델을 다시 학습한 뒤, 182거래일의 연속 모의계좌로 추가 평가. 4분기는 제외 |
 
 ## 현재 결과
+
+2026년 9개월 모의운용에서 뉴스 없는 로지스틱 회귀의 매수 후 보유 대비 성과는 삼성전자 +1.33%p, SK하이닉스 −33.12%p, NAVER −8.43%p였다. 세 종목에서 시장 변수, 이투데이 계약, 이투데이 계약·실적을 같은 날짜에 비교했다. 각 종목의 방향 정확도, 균형정확도, 분기별 순수익률, 최대낙폭과 체결 횟수를 공개한다. 빅카인즈를 추가한 2026년 두 조건은 원본 미확보로 미측정이다. [종목·모델·조건별 표](docs/forward-2026-results.md)
+
+2022~2024년 강화학습은 매일 다음 시가의 목표 보유 상태를 선택했다. 225개 계좌의 거래를 검산했고, 뉴스 없는 정책 45개는 총 90,000개 보유기간 대응 일정과 비교했다. [강화학습 결과](docs/fqi-development-results.md) · [시드별 거래·수익·위험](research/development_fqi.csv)
 
 [보유 기간을 맞춘 타이밍 검증](docs/timing-benchmark.md)에서 시장 변수 로지스틱 회귀가 무작위 비교 계좌의 순수익률 중앙값을 넘은 경우는 9개 중 4개였다. [2025년 SK하이닉스 거래 사례](docs/holdout-hynix-case.md)에서는 계약 뉴스 출처를 늘린 계좌가 방향을 2건 더 맞히고도 수익률이 9.83%p 낮아진 과정을 체결일과 보유 수량으로 설명한다.
 
@@ -59,7 +63,7 @@ python -m src.server_setup
 python -m src.server_train
 ```
 
-입력을 점검한 뒤 다음 명령 하나로 **세 종목의 지도학습**을 실행한다. 종목마다 로지스틱 회귀와 랜덤포레스트를 다섯 입력 조건에서 각각 학습하고 2022·2023·2024년을 차례로 검증한다. 일정에 여유가 생겨 강화학습(Fitted Q Iteration)을 추가할 때에는 `python -m src.server_train --train --method fqi`를 별도로 실행한다.
+입력을 점검한 뒤 다음 명령으로 **세 종목의 지도학습**을 실행한다. 종목마다 로지스틱 회귀와 랜덤포레스트를 다섯 입력 조건에서 각각 학습하고 2022·2023·2024년을 차례로 검증한다. 강화학습은 `python -m src.server_train --train --method fqi`로 재현한다.
 
 ```sh
 python -m src.server_train --train
@@ -80,7 +84,7 @@ python -m src.server_setup --verify-only
 python -m src.server_train --train
 ```
 
-기본 결과는 `data/local/server-runs/contract-sources-v1/paired-observed/h5/<종목코드>/<검증연도>/source-comparison/`에 저장된다. `supervised.csv`에 지도학습 후보별 결과가 담긴다. 선택 실험인 강화학습을 실행하면 `fqi.csv`에는 시드별 결과, `fqi-seeds.csv`에는 같은 시드 쌍에서 구한 차이의 중앙값과 범위가 저장된다. **주 비교는 `contrast=with-earnings`를 읽는다.** `net_return_delta_pp`가 양수이면 다매체 조건의 비용 차감 후 수익률이 높았고, `drawdown_delta_pp`가 양수이면 다매체 계좌의 최대낙폭이 더 컸다. `with-earnings/<모델>/daily.csv`에서 판단일과 체결일, 목표 보유 상태, 주문 방향·수량을 확인할 수 있다. 연말 강제청산은 별도 표시한다.
+기본 결과는 `data/local/server-runs/contract-sources-v1/paired-observed/h5/<종목코드>/<검증연도>/source-comparison/`에 저장된다. `supervised.csv`에 지도학습 후보별 결과가 담긴다. 강화학습의 출처 비교는 `data/local/server-runs/contract-sources-v1/fqi-daily/paired-observed/<종목코드>/<검증연도>/source-comparison/`에 저장한다. 이 경로의 `fqi.csv`에는 시드별 결과, `fqi-seeds.csv`에는 같은 시드 쌍에서 구한 차이의 중앙값과 범위가 저장된다. **주 비교는 `contrast=with-earnings`를 읽는다.** `net_return_delta_pp`가 양수이면 다매체 조건의 비용 차감 후 수익률이 높았고, `drawdown_delta_pp`가 양수이면 다매체 계좌의 최대낙폭이 더 컸다. `with-earnings/<모델>/daily.csv`에서 판단일과 체결일, 목표 보유 상태, 주문 방향·수량을 확인할 수 있다. 연말 강제청산은 별도 표시한다.
 
 각 검증연도의 `<입력 조건>/<모델>/forecast-diagnostics.json`에서 예측일 수, 정확도·균형정확도와 Brier 점수를 확인한다. 정확도는 훈련 다수 클래스, Brier는 훈련 상승 비율을 사용한 단순 예측과 비교한다. 종목별 `selected.json`은 세 개발 검증연도의 운용 후보 선정 결과다. 논문의 주 분석은 세 종목 모두 사전 지정한 로지스틱 회귀 결과를 보고한다.
 
