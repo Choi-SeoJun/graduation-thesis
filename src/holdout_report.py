@@ -30,11 +30,26 @@ def baselines(directory):
     return results
 
 
+def changed_fills(directory, symbol, model):
+    paired = read(directory / "source-comparison" / "with-earnings" / model / "daily.csv")
+    left, right = (read(directory / condition / model / "ledger.csv") for condition in
+                   ("contracts-earnings", "union-contracts-earnings"))
+    for row, et, union in zip(paired, left, right, strict=True):
+        if not et["day"] == union["day"] == row["execution_open"]:
+            raise ValueError(f"Unmatched execution dates for {symbol} {model}")
+        if row["forced_liquidation_day"] == "0" and row["filled_side_changed"] == "1":
+            yield {"symbol": symbol, "model": model,
+                   **{k: row[k] for k in ("decision_close", "execution_open", "contract_signed",
+                       "union_contract_signed", "earnings_release", "etoday_prior_shares", "union_prior_shares",
+                       "etoday_decision", "union_decision", "etoday_filled_qty", "union_filled_qty")},
+                   "etoday_up_probability": et["score"], "union_up_probability": union["score"]}
+
+
 def main():
     public = ROOT / "research"
     dev_accounts = read(public / "development_validation.csv")
     dev_sources = read(public / "development_source_contrasts.csv")
-    accounts, differences, source_rows = [], [], []
+    accounts, differences, source_rows, changed = [], [], [], []
     for symbol in SYMBOLS:
         market = OUT / symbol / "market"
         common = baselines(market)
@@ -63,13 +78,18 @@ def main():
             else:
                 for r in source_contrasts(directory, symbol, YEAR, cells):
                     source_rows.append(r)
+                    changes = list(changed_fills(directory, symbol, r["model"]))
+                    if len(changes) != r["filled_side_changed_nonterminal_days"]:
+                        raise ValueError("Daily fills disagree with the summary")
+                    changed.extend(changes)
                     previous = history(dev_sources, symbol, r["model"], "net_return_delta_pp")
                     current = r["net_return_delta_pp"]
                     differences.append({"symbol": symbol, "model": r["model"], "comparison": "expanded_minus_etoday",
                                         **previous, "final_2025_pp": current,
                                         "change_from_development_median_pp": current - previous["development_median_pp"]})
     for filename, rows in (("holdout_validation.csv", accounts), ("holdout_comparison.csv", differences),
-                           ("holdout_source_contrasts.csv", source_rows)):
+                           ("holdout_source_contrasts.csv", source_rows),
+                           ("holdout_execution_changes.csv", changed)):
         if rows:
             write_csv(public / filename, list(rows[0]), rows)
             print(f"{filename}: {len(rows)} rows")
