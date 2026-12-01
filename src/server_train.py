@@ -99,7 +99,7 @@ def panel_fold(rows, year, horizon, price_only=False, complete_news_only=False):
 
 
 def supervised(train, decisions, name, columns, horizon):
-    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
@@ -111,6 +111,11 @@ def supervised(train, decisions, name, columns, horizon):
         model = make_pipeline(StandardScaler(), LogisticRegression(C=1, max_iter=1000, random_state=11))
     elif name == "forest":
         model = RandomForestClassifier(n_estimators=300, max_depth=4, min_samples_leaf=20, random_state=11, n_jobs=-1)
+    elif name == "boosting":
+        model = GradientBoostingClassifier(
+            loss="log_loss", n_estimators=100, learning_rate=.05, max_depth=2, min_samples_leaf=20,
+            subsample=1.0, random_state=11, n_iter_no_change=None,
+        )
     else:
         raise ValueError(name)
     model.fit([values(r, columns) for r in train], target)
@@ -289,6 +294,8 @@ def select_supervised(results, news_conditions=tuple(CONDITIONS)):
 
 def run_stock(symbol, years, horizon, method, train_models, price_only, feature_set="all", sensitivity=False,
               complete_news_only=False):
+    if method == "boosting" and horizon != 5:
+        raise ValueError("The exploratory boosting comparison uses the five-session horizon")
     if price_only and complete_news_only:
         raise ValueError("Choose a single coverage mode")
     rows = read_panel(symbol, horizon, price_only)
@@ -298,7 +305,8 @@ def run_stock(symbol, years, horizon, method, train_models, price_only, feature_
     mode = "price-only" if price_only else "paired-observed"
     if complete_news_only:
         mode = "complete-news-only"
-    out = RESULTS / mode / f"h{horizon}" / symbol
+    experiment_dir = RESULTS / "boosting" if method == "boosting" else RESULTS
+    out = experiment_dir / mode / f"h{horizon}" / symbol
     if feature_set != "all":
         out = out / "features" / feature_set
     market_columns = FEATURE_SETS[feature_set]
@@ -324,9 +332,10 @@ def run_stock(symbol, years, horizon, method, train_models, price_only, feature_
         validation = [s for s in sessions if s.day.year == y]
         variants = {tag: market_columns if price_only else (*market_columns, *CONDITIONS[tag]) for tag in conditions}
         year_dir = out / str(y)
-        if method in ("both", "supervised"):
+        if method in ("both", "supervised", "boosting"):
             comparisons = []
-            for name in ("logistic", "forest"):
+            model_names = ("boosting",) if method == "boosting" else ("logistic", "forest")
+            for name in model_names:
                 for tag, columns in variants.items():
                     probabilities = supervised(train, decisions, name, columns, horizon)
                     model_dir = year_dir / tag / name
@@ -366,8 +375,8 @@ def main(argv=None):
     parser.add_argument("--symbol", choices=SYMBOLS, help="default: all three, fitted separately")
     parser.add_argument("--year", type=int, choices=YEARS, help="default: all expanding development folds")
     parser.add_argument("--horizon", type=int, choices=HORIZONS, default=5, help="supervised horizon only")
-    parser.add_argument("--method", choices=("supervised", "fqi", "both"), default="supervised",
-                        help="supervised is the default; choose fqi or both for the optional reinforcement-learning experiment")
+    parser.add_argument("--method", choices=("supervised", "fqi", "both", "boosting"), default="supervised",
+                        help="supervised runs logistic and forest; boosting runs the separate five-day comparison")
     parser.add_argument("--features", choices=FEATURE_SETS, default="all",
                         help="input ablation; each variant uses the same eligible sessions")
     parser.add_argument("--slippage-sensitivity", action="store_true",
