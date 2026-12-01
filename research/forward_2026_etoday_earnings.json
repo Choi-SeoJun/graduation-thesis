@@ -1,0 +1,289 @@
+[
+  {
+    "symbol": "005930",
+    "fiscal_quarter": "2025Q4",
+    "official_release_date": "2026-01-08",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108800001",
+    "article_id": "2543419",
+    "article_url": "https://www.etoday.co.kr/news/view/2543419",
+    "article_body_sha256": "f45b1d7e292c1ab5600b023b7bf0e70090fd9ab859c68e89d40ef3348c96a49d",
+    "operating_profit_100m_krw": 200000,
+    "operating_profit_yoy_pct": 208.17,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2543421": {
+        "reason": "sales_only",
+        "available_at": "2026-01-08T07:50:00+09:00",
+        "body_sha256": "acad0a38b33026881e381be2c4acff594b29a45da5c03debb60d213c11d54cc9"
+      },
+      "2543426": {
+        "reason": "forecast",
+        "available_at": "2026-01-08T07:39:00+09:00",
+        "body_sha256": "0e2092e7d550ace86959a3881ade53f1621dd7ee6b592dc6569eb35e90005e0d"
+      }
+    },
+    "published_at": "2026-01-08T07:41:00+09:00",
+    "modified_at": "2026-01-08T07:51:00+09:00",
+    "available_at": "2026-01-08T07:51:00+09:00"
+  },
+  {
+    "symbol": "005930",
+    "fiscal_quarter": "2026Q1",
+    "official_release_date": "2026-04-07",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260407800002",
+    "article_id": "2573251",
+    "article_url": "https://www.etoday.co.kr/news/view/2573251",
+    "article_body_sha256": "e0b056859fd2eee7c577f0952171d8f211a079400c304439d582dc3ed81625ca",
+    "operating_profit_100m_krw": 570000,
+    "operating_profit_yoy_pct": 775.0,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2573244": {
+        "reason": "forecast",
+        "available_at": "2026-04-07T07:27:00+09:00",
+        "body_sha256": "4b2d90163cb3f98a6a4a4cce8b0119a99f538d2912ad754db5079ce392006bf5"
+      }
+    },
+    "published_at": "2026-04-07T07:42:00+09:00",
+    "modified_at": null,
+    "available_at": "2026-04-07T07:42:00+09:00",
+    "source_discrepancy": "이투데이 최초판은 전년 대비 775%, DART 잠정공시는 755.01%. 매매 입력은 최초 기사 수치."
+  },
+  {
+    "symbol": "005930",
+    "fiscal_quarter": "2026Q2",
+    "official_release_date": "2026-07-07",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260707800004",
+    "article_id": "2600854",
+    "article_url": "https://www.etoday.co.kr/news/view/2600854",
+    "article_body_sha256": "e812fe6e26bd94406fc558dbe7d8507c564ccb59dfe1223c5c42342e19229852",
+    "operating_profit_100m_krw": 894000,
+    "operating_profit_yoy_pct": null,
+    "yoy_status": "not_reported",
+    "earlier_reviews": {
+      "2600837": {
+        "reason": "forecast",
+        "available_at": "2026-07-07T06:35:00+09:00",
+        "body_sha256": "6e8fef113498725630a305316276a2641a2a6abac806ede2e6b9f73e99e284d4"
+      },
+      "2600841": {
+        "reason": "scheduled_release",
+        "available_at": "2026-07-07T07:29:00+09:00",
+        "body_sha256": "db8f1d68c04cff5c2e22b506af1e5743449cb6c4e9c6a90e23e3c54e8f37c584"
+      }
+    },
+    "published_at": "2026-07-07T07:41:00+09:00",
+    "modified_at": null,
+    "available_at": "2026-07-07T07:41:00+09:00"
+  },
+  {
+    "symbol": "000660",
+    "fiscal_quarter": "2025Q4",
+    "official_release_date": "2026-01-28",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128800709",
+    "article_id": "2550481",
+    "article_url": "https://www.etoday.co.kr/news/view/2550481",
+    "article_body_sha256": "79162fa76b6a6e3aa91bad678e19728ad4562e318b1a6026fe484b31b15a749f",
+    "operating_profit_100m_krw": 191696,
+    "operating_profit_yoy_pct": null,
+    "yoy_status": "not_reported",
+    "earlier_reviews": {
+      "2550035": {
+        "reason": "forecast",
+        "available_at": "2026-01-28T07:35:00+09:00",
+        "body_sha256": "477b245353bd588aab53dc48c4579ebdd7a03f0a273aa9ea4c26ccb9f59b037b"
+      },
+      "2550050": {
+        "reason": "holding_company",
+        "available_at": "2026-01-28T08:03:00+09:00",
+        "body_sha256": "60a9b0e3e2b0b910c7e99cade314e3dba33de223ae395fbe50126910925cfd92"
+      },
+      "2550059": {
+        "reason": "market_summary",
+        "available_at": "2026-01-28T08:14:00+09:00",
+        "body_sha256": "717684ea2f776a4e0d251edcad454c09a33c8b26a0464ffbcbcc37ce958355f1"
+      },
+      "2550186": {
+        "reason": "forecast",
+        "available_at": "2026-01-28T11:21:00+09:00",
+        "body_sha256": "336afd57542aa77ffa960d2244767c2a65a8705205d01d688ecca3d0c7589afc"
+      },
+      "2550345": {
+        "reason": "business_mix",
+        "available_at": "2026-01-28T18:24:00+09:00",
+        "body_sha256": "7665a0217247c91772edc6560cca2331d41bc4094b612b585a23d55c2577d498"
+      },
+      "2550427": {
+        "reason": "market_share",
+        "available_at": "2026-01-28T16:16:00+09:00",
+        "body_sha256": "47d4c55e7477b326ac74bff4296257ed2fd1868d8f2f18f2c2841fd6285bd9b4"
+      },
+      "2550434": {
+        "reason": "dividend",
+        "available_at": "2026-01-28T16:22:00+09:00",
+        "body_sha256": "34daccad32e31bc02566622021f238aa2972860b2e8b736250a27273b4279d40"
+      },
+      "2550438": {
+        "reason": "buyback",
+        "available_at": "2026-01-28T16:25:00+09:00",
+        "body_sha256": "c987c5408de2146718f4be435ca4d70dd7dacc1ef3614e49307f77199f7ae48e"
+      },
+      "2550450": {
+        "reason": "annual_profit_only",
+        "available_at": "2026-01-28T16:33:00+09:00",
+        "body_sha256": "d59db75e3d2eeb88fd7a1786f548edf38a1bfcdcb67aba08d3585270acdd0aff"
+      },
+      "2550454": {
+        "reason": "annual_sales_only",
+        "available_at": "2026-01-28T16:36:00+09:00",
+        "body_sha256": "17425dc53910be22e93d3879a184e1d1e22a3b5d09dd87c46ae37caf2f3fb906"
+      },
+      "2550463": {
+        "reason": "annual_profit_only",
+        "available_at": "2026-01-28T16:44:00+09:00",
+        "body_sha256": "f3be9671a0cd84ec0a958f1e9c0d9afef2e715bd39872cbb33e67c2f00664fc4"
+      },
+      "2550465": {
+        "reason": "buyback",
+        "available_at": "2026-01-28T16:44:00+09:00",
+        "body_sha256": "4f1e5d903a80a5073c45bb34d2240697c94696eafbe1b68c36d59a29877bc3e7"
+      },
+      "2550480": {
+        "reason": "no_company_quarter_profit",
+        "available_at": "2026-01-28T17:05:00+09:00",
+        "body_sha256": "ac5c841c7304c367833c7072f71dc83b7580dd891154c3ed419071c50a3fe296"
+      },
+      "2550498": {
+        "reason": "capital_structure",
+        "available_at": "2026-01-28T18:27:00+09:00",
+        "body_sha256": "2b89fbf696a9659529cb6c8f6eb417c35e25c74088f6449a95c5d06ee1bfa26a"
+      }
+    },
+    "published_at": "2026-01-28T18:31:00+09:00",
+    "modified_at": null,
+    "available_at": "2026-01-28T18:31:00+09:00"
+  },
+  {
+    "symbol": "000660",
+    "fiscal_quarter": "2026Q1",
+    "official_release_date": "2026-04-23",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260423800001",
+    "article_id": "2578257",
+    "article_url": "https://www.etoday.co.kr/news/view/2578257",
+    "article_body_sha256": "5d45070a8235cfffc2d73b63bbff520ba4789e71c02324f67d82dac574c672f7",
+    "operating_profit_100m_krw": 376000,
+    "operating_profit_yoy_pct": null,
+    "yoy_status": "not_reported",
+    "earlier_reviews": {
+      "2578088": {
+        "reason": "market_summary",
+        "available_at": "2026-04-23T06:00:00+09:00",
+        "body_sha256": "75670ac371245c079689e16207867d969e965d9b23e5c5fd6c00b198aaa78b41"
+      },
+      "2578136": {
+        "reason": "market_summary",
+        "available_at": "2026-04-23T06:00:00+09:00",
+        "body_sha256": "de85c1f4defdfce3e48722f603fa0f036eb8eb353f357d387f01f48a9fce1280"
+      },
+      "2578249": {
+        "reason": "scheduled_release",
+        "available_at": "2026-04-23T07:20:00+09:00",
+        "body_sha256": "6b68c97f7f66f29c116fb08689b183a5b48959dfaf7c0980b102af62a1c495e2"
+      }
+    },
+    "published_at": "2026-04-23T07:38:00+09:00",
+    "modified_at": null,
+    "available_at": "2026-04-23T07:38:00+09:00"
+  },
+  {
+    "symbol": "000660",
+    "fiscal_quarter": "2026Q2",
+    "official_release_date": "2026-07-29",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729800013",
+    "article_id": "2608530",
+    "article_url": "https://www.etoday.co.kr/news/view/2608530",
+    "article_body_sha256": "1f55a6dd722076bca3b5c0fc8b730be2cff62067e8431a0dc98206e9649b0752",
+    "operating_profit_100m_krw": 605426,
+    "operating_profit_yoy_pct": 557,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2608505": {
+        "reason": "scheduled_release",
+        "available_at": "2026-07-29T07:30:00+09:00",
+        "body_sha256": "6ca299490c631993266e23c5baef51dcb1b8091f788b61b7ce4a46e01300242c"
+      },
+      "2608515": {
+        "reason": "scheduled_release",
+        "available_at": "2026-07-29T07:45:00+09:00",
+        "body_sha256": "7e17ec5417f3229fa1040054c60a39577efbf1ac1b28c05bd403cee7129ec867"
+      },
+      "2608517": {
+        "reason": "quarter_not_stated",
+        "available_at": "2026-07-29T07:47:00+09:00",
+        "body_sha256": "6341e65180d2c69ba4f266a549f8f245b7d1f2374437c71917ab1e13f2783baf"
+      },
+      "2608521": {
+        "reason": "half_year_only",
+        "available_at": "2026-07-29T07:51:00+09:00",
+        "body_sha256": "3b1b88886e7f01f4ac2c6c66f1de6bad992a81c30d2df4c083d13766743983a6"
+      }
+    },
+    "published_at": "2026-07-29T08:10:00+09:00",
+    "modified_at": "2026-07-29T08:15:00+09:00",
+    "available_at": "2026-07-29T08:15:00+09:00"
+  },
+  {
+    "symbol": "035420",
+    "fiscal_quarter": "2025Q4",
+    "official_release_date": "2026-02-06",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260206800014",
+    "article_id": "2553816",
+    "article_url": "https://www.etoday.co.kr/news/view/2553816",
+    "article_body_sha256": "95c341ab67907db27163dd2eae609849605231a172b50a1ae5adbc441d6033ed",
+    "operating_profit_100m_krw": 6106,
+    "operating_profit_yoy_pct": null,
+    "yoy_status": "not_reported",
+    "earlier_reviews": {},
+    "published_at": "2026-02-06T08:58:00+09:00",
+    "modified_at": null,
+    "available_at": "2026-02-06T08:58:00+09:00"
+  },
+  {
+    "symbol": "035420",
+    "fiscal_quarter": "2026Q1",
+    "official_release_date": "2026-04-30",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260430800020",
+    "article_id": "2580703",
+    "article_url": "https://www.etoday.co.kr/news/view/2580703",
+    "article_body_sha256": "993c2e65b162bd6d8e8872589e605fb1186cc91dc856a3b50b13e949ebeb58a4",
+    "operating_profit_100m_krw": 5418,
+    "operating_profit_yoy_pct": 7.2,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {},
+    "published_at": "2026-04-30T09:23:00+09:00",
+    "modified_at": null,
+    "available_at": "2026-04-30T09:23:00+09:00"
+  },
+  {
+    "symbol": "035420",
+    "fiscal_quarter": "2026Q2",
+    "official_release_date": "2026-08-07",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260807800026",
+    "article_id": "2612071",
+    "article_url": "https://www.etoday.co.kr/news/view/2612071",
+    "article_body_sha256": "761babdc93b8c390bd5ebfc89e2ac591858095248ed34bdb385603ef46d32c0d",
+    "operating_profit_100m_krw": 5203,
+    "operating_profit_yoy_pct": -0.2,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2611963": {
+        "reason": "scheduled_release",
+        "available_at": "2026-08-07T07:05:00+09:00",
+        "body_sha256": "4c9c92943e7dd25ca9c31923aa98bc49a066746e57e067b8d8241af7bb029604"
+      }
+    },
+    "published_at": "2026-08-07T10:07:00+09:00",
+    "modified_at": null,
+    "available_at": "2026-08-07T10:07:00+09:00"
+  }
+]

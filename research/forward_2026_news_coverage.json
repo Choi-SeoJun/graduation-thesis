@@ -1,0 +1,262 @@
+{
+  "start": "2026-01-01",
+  "end": "2026-09-30",
+  "sessions": 182,
+  "source_inventory": {
+    "days": 273,
+    "months": 9,
+    "daily_unique": 85248,
+    "monthly_unique": 85256,
+    "monthly_only": 100,
+    "eligible_titles": 3756,
+    "company_titles": 2028,
+    "roundup_titles": 164,
+    "contract_titles": 1615
+  },
+  "ready_conditions": {
+    "005930": [
+      "contracts",
+      "contracts-earnings"
+    ],
+    "000660": [
+      "contracts",
+      "contracts-earnings"
+    ],
+    "035420": [
+      "contracts",
+      "contracts-earnings"
+    ]
+  },
+  "etoday": {
+    "005930": {
+      "candidates": {
+        "company": 205,
+        "counterparty": 48,
+        "roundup": 11
+      },
+      "decisions": 270,
+      "confirmed_events": 23
+    },
+    "000660": {
+      "candidates": {
+        "company": 183,
+        "roundup": 17,
+        "counterparty": 33
+      },
+      "decisions": 264,
+      "confirmed_events": 23
+    },
+    "035420": {
+      "candidates": {
+        "company": 38,
+        "counterparty": 11,
+        "roundup": 2
+      },
+      "decisions": 60,
+      "confirmed_events": 2
+    }
+  },
+  "body_unavailable": [
+    "2561459",
+    "2602661",
+    "2626254"
+  ],
+  "boundary_editions": [
+    {
+      "article_id": "2442022",
+      "available_at": "2026-06-11T09:40:00+09:00",
+      "body_sha256": "1e1f13908a55b616c4ba3cb8907e156a0accde0696994e4196e0a92b601daeb7",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2501825",
+      "available_at": "2026-03-25T15:04:00+09:00",
+      "body_sha256": "7fc4154d189947cb1e83e53ade8f4cfdd1fd9cf0b312b45e800d708623c80e4d",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2502509",
+      "available_at": "2026-03-25T15:20:00+09:00",
+      "body_sha256": "156e34a3560a902ac00943b3364aefedaad315e8cec3ab45c6d5a105445b31f8",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2502547",
+      "available_at": "2026-03-25T15:21:00+09:00",
+      "body_sha256": "6b8de5be954e2fcb8d3881e03d3dccd88a7243bec7040cde4db7e9228dfd4361",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2502562",
+      "available_at": "2026-03-25T15:22:00+09:00",
+      "body_sha256": "0a6c532a50431c6a5ffd907998202bbbe57a541b9ee60d8a66a527234c26a9fd",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2503421",
+      "available_at": "2026-03-25T15:28:00+09:00",
+      "body_sha256": "014a5ca57bde5d7225f28e5e2b33dc7a64588ca2e5f847e28f15e4b2c6be175a",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2503773",
+      "available_at": "2026-03-25T15:29:00+09:00",
+      "body_sha256": "7a740ac4fb00f6fee63318004ecbeefd28f5f4f2a091332a5a5a5170df5d7100",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2540740",
+      "available_at": "2025-12-30T20:13:00+09:00",
+      "body_sha256": "e4645efce150de40f14b64c0b76a36c2490a405e89f9963560ef5680c9eb94de",
+      "decision": "signed_BMW_iX3"
+    },
+    {
+      "article_id": "2540771",
+      "available_at": "2025-12-30T20:14:00+09:00",
+      "body_sha256": "b100f5452eccbf36c1da41549da13be50b2b73fcc97519ad50bb9370b6663eaf",
+      "decision": "signed_BMW_iX3"
+    },
+    {
+      "article_id": "2540805",
+      "available_at": "2025-12-30T15:49:00+09:00",
+      "body_sha256": "b144dd2120d4e50beea52145438ee8a7234227068ce8aef567357cad4d9d40f9",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2540967",
+      "available_at": "2025-12-30T16:11:00+09:00",
+      "body_sha256": "e6eb20189c8060f2a5737861f965a100f85f0277db7aee9623d4d27281139379",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2540976",
+      "available_at": "2025-12-30T16:20:00+09:00",
+      "body_sha256": "db74b526f5d92a79075d620695a8757ec770fababa2d18b8a0d23992b6cd91a5",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2540988",
+      "available_at": "2025-12-30T16:40:00+09:00",
+      "body_sha256": "d33a84ccc63c3d4f686c6d08d1423b31d5e657e3b01b7923f04e273a0d3242cf",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2541012",
+      "available_at": "2025-12-30T18:04:00+09:00",
+      "body_sha256": "de2f82078303c10b8cf3de87e9c2c938879b35449db5cf5fb6193d9bc2551338",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2541130",
+      "available_at": "2025-12-31T09:47:00+09:00",
+      "body_sha256": "90d0e4345fb7d529473df101f651df462a21a11d4bcb954fd3e6775bfa5eb81d",
+      "decision": "previous_2025_SK25-DONGBU-DEC"
+    },
+    {
+      "article_id": "2541145",
+      "available_at": "2025-12-31T10:10:00+09:00",
+      "body_sha256": "e12ce36add398b928bfdaf7b5a38e2a92e6b3d220036f8a7d701b6e4f198db1f",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2541168",
+      "available_at": "2025-12-31T10:44:00+09:00",
+      "body_sha256": "eb4d6380c4689b69643c56e94942691480cc3e9d9807924d940f68166a492e6f",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2541187",
+      "available_at": "2025-12-31T11:21:00+09:00",
+      "body_sha256": "7b0ff375e2f6f7382daf57e8b0f0d144d20d08795d8e865914c15e8f640fca92",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2541200",
+      "available_at": "2025-12-31T12:51:00+09:00",
+      "body_sha256": "9104c351b20e9afaa27fdc82f1806f3089e37c26e0da97d31c99a57576307869",
+      "decision": "no_new_target_contract"
+    },
+    {
+      "article_id": "2541306",
+      "available_at": "2025-12-31T18:01:00+09:00",
+      "body_sha256": "85714c3ede487f6828fb1060c7579635de691783a471d195c907dd3d50c0a708",
+      "decision": "no_new_target_contract"
+    }
+  ],
+  "review_file_sha256": {
+    "forward_2026_etoday_005930_review.psv": "da7e30e9799575c0ebdc7ef0f853ec7a16a9b3389c4f12645e0eb7d87b795b0a",
+    "forward_2026_etoday_005930_reverse.psv": "5c93cd5a5ab377cc9ea3cbed3a2c1078a294e6468bd96af73d6688b09677d6aa",
+    "forward_2026_etoday_000660_review.psv": "142b0f4a14166051f275a87abcff3d24212ea96c21b323d527fa6867bdb770bd",
+    "forward_2026_etoday_000660_reverse.psv": "7c4a9c52d14d3e2381d55f802f3bf59dacef81cce8d9c6e7eb7f9123177e8312",
+    "forward_2026_etoday_035420_review.psv": "45e259f739d8f7591df86eebcaa1d9aed5b334f19efafaa3bcf4755058bea687"
+  },
+  "cohort_editions_sha256": "2ab03966979925dd87cda66ae959c876245fccd7621bdfb78af76221fbee10af",
+  "earning_ledger_sha256": "fa0c6d5775d3b1a047f727b7b074a6bc0d676148a3910d81251c382bdf978a7d",
+  "etoday_events_sha256": "316e1016e20baa7d588491d1e502a6d0bf6643566af3d9ffd740b1f04a6374b9",
+  "daily_sha256": "0e821aa28353ae99373dd2835219b51c9f141c5fde61279914d511616dc21fe4",
+  "period_status": [
+    {
+      "symbol": "005930",
+      "quarter": "2026Q1",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "005930",
+      "quarter": "2026Q2",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "005930",
+      "quarter": "2026Q3",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "000660",
+      "quarter": "2026Q1",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "000660",
+      "quarter": "2026Q2",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "000660",
+      "quarter": "2026Q3",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "035420",
+      "quarter": "2026Q1",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "035420",
+      "quarter": "2026Q2",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    },
+    {
+      "symbol": "035420",
+      "quarter": "2026Q3",
+      "etoday_contracts": "reviewed",
+      "etoday_earnings": "reviewed",
+      "bigkinds_contracts": "missing_member_export"
+    }
+  ]
+}

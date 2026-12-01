@@ -1,0 +1,32 @@
+article_ids|event_or_decision|source_url|assessment
+2541868|DIT-JAN|https://kind.krx.co.kr/external/2026/01/02/000175/20251231000717/70370.htm|전년 12월 31일 체결 후 1월 2일 공시 및 보도
+2541868|TES-JAN|https://kind.krx.co.kr/external/2026/01/02/000196/20260102000013/70012.htm|전년 12월 31일 체결 후 1월 2일 공시 및 보도
+2541868|ISTE-JAN1|https://kind.krx.co.kr/external/2026/01/02/000200/20251231001613/70012.htm|전년 12월 31일 체결 후 1월 2일 공시 및 보도
+2545367 2545459|HANMI-JAN|https://kind.krx.co.kr/external/2026/01/14/000028/20260102001546/99120.htm|동일한 1월 발주 및 공급사 공시
+2548457|ISTE-JAN2|https://kind.krx.co.kr/external/2026/01/22/000101/20251217000519/70370.htm|1월 2일 FOUP 클리너와 다른 신규 주문
+2557941|ISTE-FEB|https://kind.krx.co.kr/external/2026/02/20/000160/20260212000534/70370.htm|발주서에 따른 2월 추가 장비 구매
+2559132|VM-FEB|https://kind.krx.co.kr/external/2026/02/24/000214/20260224000112/70370.htm|동일 발주일·상대 복수 주문을 합산한 원공시 1건
+2560632|M2N-FEB|https://kind.krx.co.kr/external/2026/02/27/000664/20260226001711/70370.htm|공급사 원공시에서 본사 구매 확인
+2563889|KCTECH-MAR|https://kind.krx.co.kr/external/2026/03/10/000515/20260310001206/91370.htm|동일 기사에 기재된 위드텍과 별개 공급사 공시
+2563889|WITHTECH-MAR|https://kind.krx.co.kr/external/2026/03/10/000445/20260309001886/70012.htm|케이씨텍과 별개 공급사 공시
+2566811|QUALITAS-MAR|https://kind.krx.co.kr/external/2026/03/18/000247/20260318000443/70370.htm|IP 구매 당사자·대상을 원공시와 대조
+2570234|MIRAE-MAR|https://kind.krx.co.kr/external/2026/03/17/000454/20260317000765/91370.htm|3월 17일 공시를 양측 실명으로 보도. 당시 이투데이 2566299에는 S사로만 표기
+2573802|DELL-SSD|https://news.skhynix.co.kr/begin-supply-321-layer-qlc-nand-cssd-tb/|공급사 공식 발표에서 신제품 첫 구매 고객을 명시
+2586453 2586595|MIRAE-MAY-A|https://kind.krx.co.kr/external/2026/05/20/000347/20260520000246/91370.htm|같은 날 별도 공시 2건 합계 65.95억원. 하나의 보도 묶음
+2586453 2586595|MIRAE-MAY-B|https://kind.krx.co.kr/external/2026/05/20/000349/20260520000300/91370.htm|같은 날 별도 공시 2건 합계 65.95억원. 하나의 보도 묶음
+2590376|TES-MAY|https://kind.krx.co.kr/external/2026/05/21/000315/20260521000069/70012.htm|5월 21일 공시 금액과 본사 상대가 일치. 기사 가용일 기준
+2590964|TES-JUN|https://kind.krx.co.kr/external/2026/06/05/000283/20260604000848/70012.htm|5월과 별도 6월 4일 계약
+2591475 2591595|HANMI-JUN|https://kind.krx.co.kr/external/2026/06/08/000436/20260520000503/91370.htm|6월 8일자 발주서. 1월 건과 별개
+2596479|VM-JUN|https://kind.krx.co.kr/external/2026/06/23/000188/20260623000229/70370.htm|2월과 다른 6월 23일 계약
+2616288 2616951|SKSEC-BROKER|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260819000254|자사주 매입 의결과 별개로 본사 공시에서 위탁 중개사를 지정
+2568714 2569024|ASML-EUV|https://kind.krx.co.kr/external/2026/03/24/000457/20260319004947/91379.htm|SK하이닉스가 본사 상대·통화·금액을 명시해 이사회 결정 공시
+2560171 2560288 2586114 2586250|exclude|https://kind.krx.co.kr/external/2026/02/26/001104/20260226000822/70012.htm|2025년 용인 1기 Ph1 공사 298억원 발주의 40% 중도금 PO. 이전 이투데이 2491126과 동일 프로젝트
+2597740|exclude|https://kind.krx.co.kr/external/2026/06/26/000449/20260626000981/70370.htm|12월 4일 LOI에 따른 동일 Chemical 공급설비의 중도금 60% 분할 PO. 2025년 12월 29일 선급금 공시와 동일 사업
+2597740|exclude|https://kind.krx.co.kr/external/2025/12/29/000666/20251229001269/70012.htm|12월 4일 LOI에 따른 동일 Chemical 공급설비의 중도금 60% 분할 PO. 2025년 12월 29일 선급금 공시와 동일 사업
+2593932|exclude|https://kind.krx.co.kr/external/2026/06/15/000756/20260615000950/70370.htm|거래소 원공시의 직접 구매자가 충칭 자회사
+2598388|exclude|https://kind.krx.co.kr/external/2026/06/29/000182/20260615000902/70370.htm|2025년 5월 27일 체결한 eSSD 설계계약 변경으로 2026년 공시 의무 발생
+2601211|exclude|https://kind.krx.co.kr/external/2026/07/07/000238/20260707000268/91370.htm|청주 프로젝트 PC공사 직접 발주사는 SK에코플랜트
+2620657|exclude|https://kind.krx.co.kr/external/2026/09/01/000138/20260828001357/91370.htm|용인 Ph4 프로젝트 PC공사 직접 발주사는 SK에코플랜트
+2625368|exclude|https://kind.krx.co.kr/external/2026/09/14/000268/20260914000793/91805.htm|인디애나 현장 공사의 계약 양측이 CK America와 Hi-tech Engineering Partners LLC
+2615729|exclude|https://kind.krx.co.kr/external/2026/08/18/000421/20260818000341/72050.htm|청주 P&T7 공장의 우선협상 구매의향서 수령. 공시가 본계약 체결 전임을 명시
+2549715 2549817 2550059|exclude|https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/|업계·타 언론이 전한 마이아 200 단독 공급. 당시 MS 제품 발표에는 공급사 실명 없음

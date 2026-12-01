@@ -30,16 +30,16 @@ def symbols(text):
                     if any(alias in folded for alias in aliases))
 
 
-def periods(manifest):
+def periods(manifest, start=date(2025,1,1), end=date(2025,12,31)):
     records = psv(manifest)
-    next_day = date(2025, 1, 1)
+    next_day = start
     for record in records:
         lo, hi = (datetime.strptime(record[key], "%Y%m%d").date() for key in ("start", "end"))
-        if lo != next_day or hi < lo or hi.year != 2025:
+        if lo != next_day or hi < lo or hi > end:
             raise ValueError(f"Overlapping, missing, or out-of-year period: {lo}, {hi}")
         next_day = hi + timedelta(days=1)
-    if next_day != date(2026, 1, 1):
-        raise ValueError("The manifest must list every date in 2025, including unavailable periods")
+    if next_day != end + timedelta(days=1):
+        raise ValueError(f"The manifest must list every date in {start}–{end}, including unavailable periods")
     return records
 
 
@@ -58,13 +58,14 @@ def queue(db, path):
     return count
 
 
-def index(manifest, folder, out, require_full):
-    records = periods(manifest)
+def index(manifest, folder, out, require_full, start=date(2025,1,1), end=date(2025,12,31)):
+    records = periods(manifest,start,end)
+    db_name = f"members-{start.year}.sqlite"
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out) as directory:
         stage = Path(directory)
         verified, missing = [], []
-        with closing(sqlite3.connect(stage / "members-2025.sqlite")) as db:
+        with closing(sqlite3.connect(stage / db_name)) as db:
             db.execute("create table articles (id text primary key, day text, outlet text, title text,"
                        "organizations text, keywords text, excerpt text, url text, exclusion text)")
             db.execute("create table exports (lo text, hi text, sha256 text, count integer, primary key(lo,hi))")
@@ -95,7 +96,7 @@ def index(manifest, folder, out, require_full):
                        unique_verified_rows=sum(r["xlsx_rows"] for r in verified),
                        non_etoday_review_rows=n, event_review="pending")
         (stage / "inventory.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-        for name in ("members-2025.sqlite", "member_review_queue.psv", "inventory.json"):
+        for name in (db_name, "member_review_queue.psv", "inventory.json"):
             (stage / name).replace(out / name)
     return summary
 
@@ -122,9 +123,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     ingest_cmd = commands.add_parser("index", help="Validate member XLSX exports and list all non-EToday rows")
-    ingest_cmd.add_argument("--manifest", type=Path, default=MANIFEST)
-    ingest_cmd.add_argument("--folder", type=Path, default=HOLDOUT / "exports")
-    ingest_cmd.add_argument("--out", type=Path, default=HOLDOUT)
+    ingest_cmd.add_argument("--manifest", type=Path)
+    ingest_cmd.add_argument("--folder", type=Path)
+    ingest_cmd.add_argument("--out", type=Path)
+    ingest_cmd.add_argument("--forward-2026", action="store_true",
+                            help="Index the Jan–Sep 2026 forward study under data/local/forward-2026/bigkinds")
     ingest_cmd.add_argument("--require-full", action="store_true")
     lookup = commands.add_parser("prior", help="Look for prior events using all supplied terms in local metadata")
     lookup.add_argument("symbol", choices=ALIASES)
@@ -132,7 +135,16 @@ def main():
     lookup.add_argument("--db", type=Path, default=LOCAL / "members.sqlite")
     args = parser.parse_args()
     if args.command == "index":
-        print(json.dumps(index(args.manifest, args.folder, args.out, args.require_full), ensure_ascii=False, indent=2))
+        if args.forward_2026:
+            manifest = ROOT / "research/forward_2026_bigkinds_exports.psv"
+            folder = ROOT / "data/local/forward-2026/bigkinds"
+            first, last = date(2026,1,1), date(2026,9,30)
+        else:
+            manifest, folder = MANIFEST, HOLDOUT
+            first, last = date(2025,1,1), date(2025,12,31)
+        print(json.dumps(index(args.manifest or manifest, args.folder or folder / "exports",
+                               args.out or folder, args.require_full, first, last),
+                         ensure_ascii=False, indent=2))
     else:
         print(json.dumps(list(prior_events(args.terms, args.symbol, args.db)), ensure_ascii=False, indent=2))
 
