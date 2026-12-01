@@ -112,9 +112,10 @@ class ServerContractTest(unittest.TestCase):
                     self.assertEqual((diagnostics["horizon"], diagnostics["n"]), (5, 14))
             with (result / "supervised.csv").open(newline="") as f:
                 supervised = list(csv.DictReader(f))
-            with (result / "fqi.csv").open(newline="") as f:
+            fqi_result = Path(tmp) / "fqi-daily/paired-observed/005930/2022/source-comparison"
+            with (fqi_result / "fqi.csv").open(newline="") as f:
                 fqi = list(csv.DictReader(f))
-            with (result / "fqi-seeds.csv").open(newline="") as f:
+            with (fqi_result / "fqi-seeds.csv").open(newline="") as f:
                 seeds = list(csv.DictReader(f))
             self.assertEqual((len(supervised), len(fqi), len(seeds)), (4, 10, 2))
             self.assertEqual({int(s["seed"]) for s in fqi}, set(srv.SEEDS))
@@ -205,7 +206,28 @@ class ServerContractTest(unittest.TestCase):
                                   (["--method", "both"], "both")):
             with self.subTest(options=options), patch.object(srv, "run_stock") as run:
                 srv.main(["--symbol", "005930", "--year", "2022", "--train", *options])
-                run.assert_called_once_with("005930", (2022,), 5, expected, True, False, "all", False, False)
+                horizon = None if expected == "fqi" else 5
+                run.assert_called_once_with("005930", (2022,), horizon, expected, True, False, "all", False, False)
+
+    def test_fqi_loads_and_splits_without_future_fields(self):
+        rows = sample_rows()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(srv, "PREPARED", Path(tmp)):
+            path = Path(tmp) / "005930.csv"
+            def load(records):
+                with path.open("w", newline="", encoding="utf-8") as f:
+                    writer = csv.DictWriter(f, fieldnames=list(records[0]))
+                    writer.writeheader()
+                    writer.writerows(records)
+                return srv.read_panel("005930", None)
+            full = load(rows)
+            stripped = [{k: v for k, v in r.items() if not k.startswith(("target_", "label_end_"))} for r in rows]
+            no_labels = load(stripped)
+            self.assertEqual(full, no_labels)
+            self.assertEqual(set(no_labels[0]), set(stripped[0]))
+            self.assertEqual(srv.panel_fold(full, 2022, None), srv.panel_fold(no_labels, 2022, None))
+            self.assertNotIn("target_up_5", full[0])
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                srv.main(["--method", "fqi", "--horizon", "5"])
 
     def test_forward_columns_and_news_validation(self):
         rows = sample_rows()

@@ -49,7 +49,7 @@ def observable(row, price_only=False, complete_news_only=False):
 
 
 def read_panel(symbol, horizon, price_only=False):
-    if symbol not in SYMBOLS or horizon not in HORIZONS:
+    if symbol not in SYMBOLS or (horizon is not None and horizon not in HORIZONS):
         raise ValueError("Unknown stock or horizon")
     with (PREPARED / f"{symbol}.csv").open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -57,6 +57,12 @@ def read_panel(symbol, horizon, price_only=False):
         raise ValueError(f"Empty panel for {symbol}")
     if not price_only and not set(UNION_CONTRACT).issubset(rows[0]):
         raise ValueError("This panel predates the contract-source comparison. Rebuild it with python -m src.prepare.")
+    if horizon is None:
+        # Only the next execution date is retained. No future prices, outcomes or maturity dates enter FQI.
+        columns = ("symbol", "date", "next_open_date", "news_status", *FEATURES, *NEWS)
+        if not price_only:
+            columns += UNION_CONTRACT
+        rows = [{k: row[k] for k in columns} for row in rows]
     dates = [row["date"] for row in rows]
     if dates != sorted(set(dates)) or dates[0] < "2020-01-01" or dates[-1] > "2024-12-31":
         raise ValueError("Dates must be unique, ordered and in development period")
@@ -69,12 +75,15 @@ def read_panel(symbol, horizon, price_only=False):
 
 def check_input(row, i, dates, horizon, price_only=False):
     expected_next = dates[i+1] if i+1 < len(dates) else ""
-    expected_end = dates[i+1+horizon] if i+1+horizon < len(dates) else ""
-    if row["next_open_date"] != expected_next or row[f"label_end_date_{horizon}"] != expected_end:
-        raise ValueError(f"Misaligned forward-date columns on {row['date']}")
-    target = row[f"target_up_{horizon}"]
-    if target not in ("0", "1", "") or (target and not expected_end):
-        raise ValueError("Unrealized or nonbinary target")
+    if row["next_open_date"] != expected_next:
+        raise ValueError(f"Misaligned next execution date on {row['date']}")
+    if horizon is not None:
+        expected_end = dates[i+1+horizon] if i+1+horizon < len(dates) else ""
+        if row[f"label_end_date_{horizon}"] != expected_end:
+            raise ValueError(f"Misaligned forward-date columns on {row['date']}")
+        target = row[f"target_up_{horizon}"]
+        if target not in ("0", "1", "") or (target and not expected_end):
+            raise ValueError("Unrealized or nonbinary target")
     if not price_only or row["news_status"] == "complete":
         earnings_values(row)
         v = values(row, CONTRACT if price_only else (*CONTRACT, *UNION_CONTRACT))
@@ -91,8 +100,12 @@ def panel_fold(rows, year, horizon, price_only=False, complete_news_only=False):
     valid = [r for r in rows if boundary <= r["date"] < future]
     if not past or not valid:
         raise ValueError("Both expanding history and validation sessions are required")
-    train = [r for r in past if observable(r, price_only, complete_news_only) and r[f"target_up_{horizon}"] != ""
-             and r[f"label_end_date_{horizon}"] < boundary]
+    if horizon is None:
+        # Last training open is forced flat; yesterday's judgment and the final close cannot create new actions.
+        train = [r for r in past[:-2] if observable(r, price_only, complete_news_only)]
+    else:
+        train = [r for r in past if observable(r, price_only, complete_news_only) and r[f"target_up_{horizon}"] != ""
+                 and r[f"label_end_date_{horizon}"] < boundary]
     # The prior year's last close can decide the first execution in the validation year.
     decisions = [r for r in (past[-1:] + valid[:-1]) if observable(r, price_only, complete_news_only)]
     return train, decisions
@@ -218,7 +231,7 @@ def q_scores(sessions, by_day, transitions, decisions, columns, seed):
                 future = np.maximum(estimators[0].predict(next_x[action]), estimators[1].predict(next_x[action]))
                 discounts = [GAMMA ** group[i].steps for i in ends[action]]
                 y[ends[action]] += future * discounts
-            model = ExtraTreesRegressor(n_estimators=100, max_depth=4, random_state=seed+action, n_jobs=-1)
+            model = ExtraTreesRegressor(n_estimators=100, max_depth=4, random_state=seed+action, n_jobs=1)
             model.fit(xs[action], y)
             fitted.append(model)
         estimators = fitted
@@ -294,6 +307,11 @@ def select_supervised(results, news_conditions=tuple(CONDITIONS)):
 
 def run_stock(symbol, years, horizon, method, train_models, price_only, feature_set="all", sensitivity=False,
               complete_news_only=False):
+    if method == "both":
+        run_stock(symbol, years, horizon, "supervised", train_models, price_only, feature_set, sensitivity, complete_news_only)
+        return run_stock(symbol, years, None, "fqi", train_models, price_only, feature_set, sensitivity, complete_news_only)
+    if method == "fqi" and horizon is not None:
+        raise ValueError("FQI chooses a target position daily and has no forecast horizon")
     if method == "boosting" and horizon != 5:
         raise ValueError("The exploratory boosting comparison uses the five-session horizon")
     if price_only and complete_news_only:
@@ -306,7 +324,8 @@ def run_stock(symbol, years, horizon, method, train_models, price_only, feature_
     if complete_news_only:
         mode = "complete-news-only"
     experiment_dir = RESULTS / "boosting" if method == "boosting" else RESULTS
-    out = experiment_dir / mode / f"h{horizon}" / symbol
+    out = (RESULTS / "fqi-daily" / mode / symbol if method == "fqi"
+           else experiment_dir / mode / f"h{horizon}" / symbol)
     if feature_set != "all":
         out = out / "features" / feature_set
     market_columns = FEATURE_SETS[feature_set]
@@ -320,8 +339,9 @@ def run_stock(symbol, years, horizon, method, train_models, price_only, feature_
         def event_days(columns):
             return "not used" if price_only else sum(any(int(r[c]) for c in columns[:2]) for r in train)
         earnings = "not used" if price_only else sum(int(r["earnings_release"]) for r in train)
+        sample_type = "training_decisions" if method == "fqi" else "training_labels"
         print(f"{symbol} {y} {mode} method={method} inputs={feature_set} execution_bps={'0,5,10' if sensitivity else '5'} "
-              f"training_labels={len(train)} eligible_validation_decisions={len(decisions)} "
+              f"{sample_type}={len(train)} eligible_validation_decisions={len(decisions)} "
               f"training_etoday_contract_days={event_days(CONTRACT)} training_union_contract_days={event_days(UNION_CONTRACT)} "
               f"training_days_with_earnings={earnings} conditions={','.join(conditions)}")
         if not train_models:
@@ -332,7 +352,7 @@ def run_stock(symbol, years, horizon, method, train_models, price_only, feature_
         validation = [s for s in sessions if s.day.year == y]
         variants = {tag: market_columns if price_only else (*market_columns, *CONDITIONS[tag]) for tag in conditions}
         year_dir = out / str(y)
-        if method in ("both", "supervised", "boosting"):
+        if method in ("supervised", "boosting"):
             comparisons = []
             model_names = ("boosting",) if method == "boosting" else ("logistic", "forest")
             for name in model_names:
@@ -347,12 +367,14 @@ def run_stock(symbol, years, horizon, method, train_models, price_only, feature_
                     comparisons.extend(compare_runs(year_dir, symbol, y, name, 11, by_day, sensitivity))
             if comparisons:
                 write_csv(year_dir / "source-comparison/supervised.csv", list(comparisons[0]), comparisons)
-        if method in ("both", "fqi"):
+        if method == "fqi":
             comparisons = []
             for seed in SEEDS:
                 name = f"fqi-{seed}"
                 # Both news sources replay exactly this exploration trajectory.
                 transitions = exploration(history, by_day, seed, price_only, complete_news_only)
+                if len(transitions) != len(train):
+                    raise ValueError("FQI training actions disagree with the historical fold")
                 for tag, columns in variants.items():
                     qs = q_scores(history, by_day, transitions, decisions, columns, seed)
                     replay_policy(year_dir / tag / name, validation,
@@ -363,7 +385,7 @@ def run_stock(symbol, years, horizon, method, train_models, price_only, feature_
                 write_csv(year_dir / "source-comparison/fqi.csv", list(comparisons[0]), comparisons)
                 summary = summarize_seeds(comparisons, SEEDS)
                 write_csv(year_dir / "source-comparison/fqi-seeds.csv", list(summary[0]), summary)
-    if train_models and set(years) == set(YEARS) and method in ("supervised", "both"):
+    if train_models and set(years) == set(YEARS) and method == "supervised":
         write_json(out / "selected.json",
                    {"stock": symbol, "horizon": horizon, "mode": mode, "features": feature_set,
                     "selection_execution_bps": 5, "metric": "median annual booked net return",
@@ -374,7 +396,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--symbol", choices=SYMBOLS, help="default: all three, fitted separately")
     parser.add_argument("--year", type=int, choices=YEARS, help="default: all expanding development folds")
-    parser.add_argument("--horizon", type=int, choices=HORIZONS, default=5, help="supervised horizon only")
+    parser.add_argument("--horizon", type=int, choices=HORIZONS, help="supervised horizon only; default 5")
     parser.add_argument("--method", choices=("supervised", "fqi", "both", "boosting"), default="supervised",
                         help="supervised runs logistic and forest; boosting runs the separate five-day comparison")
     parser.add_argument("--features", choices=FEATURE_SETS, default="all",
@@ -387,10 +409,13 @@ def main(argv=None):
                           help="retrospective sensitivity: restrict every condition to sessions marked complete by the EToday archive")
     parser.add_argument("--train", action="store_true", help="opt in to fitting on the training server")
     args = parser.parse_args(argv)
-    if args.train and args.horizon != 5 and args.method != "supervised":
+    if args.method == "fqi" and args.horizon is not None:
+        parser.error("FQI does not use --horizon")
+    horizon = None if args.method == "fqi" else (args.horizon or 5)
+    if horizon not in (None, 5) and args.method != "supervised":
         parser.error("Only supervised sensitivity checks use --horizon 1 or 10")
     for symbol in (args.symbol,) if args.symbol else SYMBOLS:
-        run_stock(symbol, (args.year,) if args.year else YEARS, args.horizon, args.method, args.train, args.price_only,
+        run_stock(symbol, (args.year,) if args.year else YEARS, horizon, args.method, args.train, args.price_only,
                   args.features, args.slippage_sensitivity, args.complete_news_only)
 
 
