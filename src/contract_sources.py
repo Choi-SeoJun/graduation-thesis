@@ -36,15 +36,15 @@ def earliest(*witnesses):
     return min((w for w in witnesses if w), key=lambda w: (w.available_at, w.article_id), default=None)
 
 
-def witness(article_id, url, *timestamps):
+def witness(article_id, url, *timestamps, years=(2020, 2024)):
     if not article_id or not url:
         raise ValueError(f"Missing evidence for {article_id}")
     clocks = [datetime.fromisoformat(stamp) for stamp in timestamps if stamp]
     if not clocks or any(t.tzinfo is None for t in clocks):
         raise ValueError(f"Missing zoned publication time for {article_id}")
     known = max(clocks).astimezone(KST)
-    if not 2020 <= known.year <= 2024:
-        raise ValueError(f"Source outside development period: {article_id}")
+    if not years[0] <= known.year <= years[1]:
+        raise ValueError(f"Source outside witness period: {article_id}")
     return Witness(article_id, url, known.isoformat())
 
 
@@ -134,10 +134,10 @@ def source_contracts():
     return [contracts[key] for key in sorted(contracts)]
 
 
-def daily_from_contracts(sessions, contracts):
+def daily_from_contracts(sessions, contracts, years=(2020, 2024)):
     """At the first usable close count distinct contracts and distinct announcements for each arm."""
     daily = {(symbol, day.isoformat()): dict.fromkeys(CONTRACT + UNION_CONTRACT, 0)
-             for day in sessions if 2020 <= day.year <= 2024 for symbol in SYMBOLS}
+             for day in sessions if years[0] <= day.year <= years[1] for symbol in SYMBOLS}
     reports = {}
     for case in contracts:
         for prefix, info in (("", case.etoday), ("union_", earliest(case.etoday, case.bigkinds))):

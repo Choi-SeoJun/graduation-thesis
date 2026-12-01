@@ -1,0 +1,43 @@
+{
+  "ready_symbols": [
+    "005930",
+    "000660",
+    "035420"
+  ],
+  "daily_sha256": "4e297cd6ba09684256b1acddfdd519fea0039228070e33aadde4109547f7665d",
+  "rows": 726,
+  "stock_evidence_counts": {
+    "005930": {
+      "etoday": 29,
+      "other_media": 47,
+      "matched": 26,
+      "other_only": 21,
+      "union": 50,
+      "earlier_decision_close_among_matches": 12
+    },
+    "000660": {
+      "etoday": 18,
+      "other_media": 42,
+      "matched": 17,
+      "other_only": 25,
+      "union": 43,
+      "earlier_decision_close_among_matches": 10
+    },
+    "035420": {
+      "etoday": 6,
+      "other_media": 15,
+      "matched": 6,
+      "other_only": 9,
+      "union": 15,
+      "earlier_decision_close_among_matches": 2
+    }
+  },
+  "evidence_sha256": {
+    "holdout_bigkinds_exports.psv": "5968584e8819b2adc80bbbfeb068932a124718e0ccb7c28ffba909be6fbf4b02",
+    "holdout_etoday_contract_events.psv": "c69abbe285fc45edaef355a11f07ba7a8f703dd47f455e020a21a241e9f175fe",
+    "holdout_etoday_earnings.json": "fd5872755ab9c22aeb4c0f7e348326dea8541568e0de227db1c6a37a1c666265",
+    "holdout_bigkinds_005930_events.psv": "3d9e9012552935e6be3077c32687b8c8fcecde7a9ff4c4e362233525aca40174",
+    "holdout_bigkinds_000660_events.psv": "35217aa014d3020295f820f086e59b24c373bddd99a38f38214ec2d100bd081e",
+    "holdout_bigkinds_035420_events.psv": "e17cfe559c884c95f97a9aad1928d066571d4440ff71b60e54f3250b8c5600ce"
+  }
+}

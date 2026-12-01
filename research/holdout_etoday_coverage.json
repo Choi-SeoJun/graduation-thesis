@@ -1,0 +1,135 @@
+{
+  "inventory": {
+    "expected_days": 365,
+    "read_days": 365,
+    "expected_months": 12,
+    "read_months": 12,
+    "unique_daily_ids": 103133,
+    "unique_monthly_ids": 103146,
+    "monthly_only_ids": 97,
+    "monthly_only_reviewed": 97,
+    "title_cohort": 1676,
+    "day_errors": {},
+    "month_errors": {},
+    "extra_errors": {}
+  },
+  "candidate_articles": 254,
+  "candidate_pairs": 267,
+  "candidate_pairs_by_symbol": {
+    "005930": 151,
+    "000660": 80,
+    "035420": 36
+  },
+  "roundup_articles": 201,
+  "roundup_company_contract_lines": 30,
+  "roundup_unavailable": [],
+  "checked_2024_carry_in": [
+    {
+      "article_id": "2431727",
+      "available_at": "2025-01-08T09:15:00+09:00",
+      "reason": "시장 동향. 1월 8일 수정판 본문에 계약 단서 없음",
+      "body_sha256": "09e55da9f5ca6f1ea73bfa00e967a847cb963edda2bf13f17ea49ec7f6a02dda"
+    },
+    {
+      "article_id": "2433643",
+      "available_at": "2024-12-31T08:57:00+09:00",
+      "reason": "주식 양수·지배권 변경",
+      "body_sha256": "4992d50df8326334905e533d81e5b662dd6d2813f93c1286c2cd802308f50c47"
+    },
+    {
+      "article_id": "2433649",
+      "available_at": "2024-12-31T09:24:00+09:00",
+      "reason": "주식 양수·지배권 변경",
+      "body_sha256": "7ba27946661e08db825526f04881ff1486d051a4b7b6fb08e75b619e542e6a6f"
+    },
+    {
+      "article_id": "2433704",
+      "available_at": "2024-12-31T11:19:00+09:00",
+      "reason": "지분 인수 거래와 회사 연혁",
+      "body_sha256": "e135c091826b7861ad598935c97189161d1e56e2276726dac646966a56856a52"
+    }
+  ],
+  "unavailable_cohort_editions": [
+    {
+      "article_id": "2442022",
+      "symbols": [
+        "005930"
+      ],
+      "published_at": "2025-02-04T09:16:00+09:00",
+      "modified_at": "2026-06-11T09:40:00+09:00"
+    },
+    {
+      "article_id": "2501825",
+      "symbols": [
+        "005930"
+      ],
+      "published_at": "2025-09-02T05:00:00+09:00",
+      "modified_at": "2026-03-25T15:04:00+09:00"
+    },
+    {
+      "article_id": "2502509",
+      "symbols": [
+        "005930"
+      ],
+      "published_at": "2025-09-04T11:00:00+09:00",
+      "modified_at": "2026-03-25T15:20:00+09:00"
+    },
+    {
+      "article_id": "2502547",
+      "symbols": [
+        "005930"
+      ],
+      "published_at": "2025-09-04T18:00:00+09:00",
+      "modified_at": "2026-03-25T15:21:00+09:00"
+    },
+    {
+      "article_id": "2502562",
+      "symbols": [
+        "005930"
+      ],
+      "published_at": "2025-09-04T18:30:00+09:00",
+      "modified_at": "2026-03-25T15:22:00+09:00"
+    },
+    {
+      "article_id": "2503421",
+      "symbols": [
+        "005930"
+      ],
+      "published_at": "2025-09-07T08:46:00+09:00",
+      "modified_at": "2026-03-25T15:28:00+09:00"
+    },
+    {
+      "article_id": "2503773",
+      "symbols": [
+        "005930"
+      ],
+      "published_at": "2025-09-08T08:00:00+09:00",
+      "modified_at": "2026-03-25T15:29:00+09:00"
+    }
+  ],
+  "review_sha256": {
+    "holdout_etoday_roundup_filings.psv": "c12d6859a5043b68c84ecde8ab3416d4306215b2328f17c6b6f832613f51c1c4",
+    "holdout_etoday_reverse_audit.psv": "f02564911799fd8edef9813cd32999403390fc969c1ae561d1273873731efe33",
+    "holdout_etoday_reverse_samsung_audit.psv": "ab9557ff969ca4de4a038b06726c190d6aea72b1032723632e3101ca89e7ed99",
+    "holdout_etoday_hynix_review.psv": "b2f68c07a0c6aafc1b4d151f0a99fa957a208f416c619a60a6d43a1a752b2c46",
+    "holdout_etoday_samsung_early_review.psv": "79d4f97b6dcf1de4fb79e404c6d3ab1af3e69beef128e50a43fe8d61cc5cf500",
+    "holdout_etoday_samsung_mid_review.psv": "d2fc6ac5178ada3d1da449a460173024b8e004fdf8c0806edc35a3ddcde9e2f5",
+    "holdout_etoday_samsung_late_review.psv": "8bee65aec1f6a1a3e3a705bb1ebb95c3345644a28ba7c454aae8e3c23b0dd509",
+    "holdout_etoday_naver_review.psv": "d06d2ddb7155ec68c89891cd3764ebb6e4e58805d6ac55dc882059c5de24e83e",
+    "holdout_etoday_reverse_market_review.psv": "70193b2788ec44716603e412a82fbeebb8d0f530f2b129d0281940eb4d453fe8",
+    "holdout_etoday_roundup_review.psv": "7570cab9c749a25b6ccb319751d94e4a96ce9304c361cffc2adae2880c6c2e60",
+    "holdout_etoday_reverse_joint_review.psv": "fc0ba17291b162ddf28baf5e75977683713ab3fcd344a9af33be955d9f410989",
+    "holdout_etoday_reverse_samsung_q1_review.psv": "59021b3de52f22aa73d2238dc8a58e9679344df2bc8b665c91fe71f21c086cae",
+    "holdout_etoday_reverse_samsung_q2_review.psv": "6a1bd6bd4aba2f036ca340deaaa86175bc3892090f503c627a64e37c901f3d1c",
+    "holdout_etoday_reverse_samsung_q3_review.psv": "cb14689cd88d4b0a1cfae81ca67fb6e0e44d5d603c7518f1f49eb004772a8d4a",
+    "holdout_etoday_reverse_samsung_q4_review.psv": "cb14689cd88d4b0a1cfae81ca67fb6e0e44d5d603c7518f1f49eb004772a8d4a"
+  },
+  "annual_company_edition_digest": "6faa8b36229199b9fe997c5ea6632ad715356beed8f0baa0d7adc36bb7a64a6a",
+  "positive_edition_digest": "84a283c66687c8d50ab6f944e9a3e836b321afd28679a46415601638c781f1b5",
+  "etoday_confirmed_events": {
+    "000660": 18,
+    "005930": 29,
+    "035420": 6
+  },
+  "event_rows_digest": "86a09c5b4717cfceaddf2c2247b7a59b42433092df16b6e1e386e19ad12cba20"
+}

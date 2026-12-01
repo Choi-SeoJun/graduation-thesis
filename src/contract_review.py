@@ -90,7 +90,7 @@ def cohort():
     return articles
 
 
-def parse_body(item, raw):
+def parse_body(item, raw, *, start=START, end=END):
     text = raw.decode("utf-8")
     meta = dict(META.findall(text))
     def stamp(key):
@@ -102,10 +102,10 @@ def parse_body(item, raw):
         return parsed.astimezone(KST).isoformat()
     published = stamp("article:published_time")
     modified = stamp("dd:modified_time")
-    if not published or not START <= published[:10] <= END or (modified and modified < published):
-        raise ValueError("Invalid development-period publication timestamp")
+    if not published or not start <= published[:10] <= end or (modified and modified < published):
+        raise ValueError("Invalid study-period publication timestamp")
     body = ""
-    if not modified or modified[:10] <= END:
+    if not modified or modified[:10] <= end:
         parser = BodyText()
         # Only retain the historical article. The tail includes current recommendations.
         parser.feed(text.partition("<!-- 기업 네임카드 -->")[0])

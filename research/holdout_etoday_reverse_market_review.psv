@@ -1,0 +1,11 @@
+article_id|symbol|kind|event_id|report_id|role|counterparty|object|reason
+2453561|000660|signed|SK25-HANWHA-0314|SK25-HANWHA-0314|buyer|한화세미텍|첫 HBM TC본더 납품|본문에 최초 양산 구매가 명시됐다. 3월 일별 목록과 본사를 제목에 포함한 본문 대조에서 3월 18일 수정판이 가장 일렀다. 3월 27일 추가 주문과 구별
+2518148|000660|signed|SK25-KWATER-M15X|SK25-KWATER-M15X|buyer|한국수자원공사|청주 M15X 초순수 시설 운영관리 위탁|이투데이 10월 25일 판본이 3월 실시협약 체결을 명시. 2024년 기본협약과 구별하며 3월 체결로 인지시점을 소급하지 않음
+2472117|005930|exclude||||||스위치2용 메인칩 위탁생산은 블룸버그 익명 소식통 인용. 제작사·공급사의 신규 선정 발표 없음
+2479377|005930|exclude||||||닌텐도 판매량에 관한 발표와 익명의 업계 관계자 해석. 위탁생산에 대한 당사자 확인 없음
+2517876|005930|signed|SAM25-TESLA-AI5|SAM25-TESLA-AI5|seller|테슬라|AI5 파운드리|테슬라 CEO가 10월 실적발표에서 AI5 생산을 TSMC와 삼성전자가 나눠 맡는다고 확인. 7월 공시 AI6와 다른 선정
+2520693|005930|signed|SAM25-NVIDIA-GPU|SAM25-NVIDIA-GPU|buyer|엔비디아|반도체 AI 팩토리 GPU 도입|엔비디아 발표에 삼성전자 법인과 실사용 사업이 명시됨. 같은 날 삼성전자 발표가 개별 수량 확인
+2520701|005930|signed|SAM25-NVIDIA-GPU|SAM25-NVIDIA-GPU|buyer|엔비디아|반도체 AI 팩토리 GPU 도입|10월 31일 15시 정부·산업 발표. 삼성 등 그룹 합산 공급량을 보도하며 별도 물량 신호로 더하지 않음
+2520482|005930|signed|SAM25-NVIDIA-GPU|SAM25-NVIDIA-GPU|buyer|엔비디아|반도체 AI 팩토리 GPU 도입|같은 발표와 개별 도입 기업의 분배량을 확인한 11월 1일 수정판
+2520751|005930|signed|SAM25-NVIDIA-GPU|SAM25-NVIDIA-GPU|buyer|엔비디아|반도체 AI 팩토리 GPU 도입|삼성전자 발표에서 엔비디아 GPU 5만개 이상 도입을 특정
+2520751|005930|signed|SAM25-NVIDIA-HBM3E|SAM25-NVIDIA-HBM3E|seller|엔비디아|HBM3E 공급|10월 31일 양사의 실명 공급 관계 확인. 판매 중인 HBM3E를 채택하고 샘플 HBM4는 별도 계약으로 세지 않음. https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-and-Samsung-Build-AI-Factory-to-Transform-Global-Intelligent-Manufacturing/default.aspx

@@ -3,7 +3,8 @@ import json
 from statistics import median
 
 from src.fetch_market import ROOT, SYMBOLS, write_csv
-from src.holdout_test import MODELS, OUT, YEAR
+from src.holdout_test import DAILY, MODELS, OUT, YEAR
+from src.server_setup import digest
 from src.news_schema import CONDITIONS
 from src.report import read
 from src.validation_report import STRATEGIES, source_contrasts, validation_cell
@@ -46,6 +47,8 @@ def main():
             meta = json.loads(sealed.read_text(encoding="utf8"))
             if (meta["stock"], meta["stage"], meta["train_rows"], meta["protocol"]) != (symbol, stage, 1225, "1cbb6c2"):
                 raise ValueError(f"Unexpected final-test manifest in {directory}")
+            if stage == "news" and meta["news_daily_sha256"] != digest(DAILY):
+                raise ValueError(f"Stored news result does not match the published inputs for {symbol}")
             conditions = ["market"] if stage == "market" else [c for c in CONDITIONS if c != "market"]
             cells = {(c, m): validation_cell(directory, symbol, YEAR, c, m, common,
                                               expected_days=meta["sessions"] - 5) for c in conditions for m in MODELS}

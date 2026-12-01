@@ -11,7 +11,7 @@ from src.news_archive import ROOT as NEWS_ROOT
 from src.news_schema import CONTRACT, EARNINGS, earnings_values
 
 LATE_CLOSE = {date.fromisoformat(d) for d in
-              ("2020-12-03", "2021-11-18", "2022-11-17", "2023-11-16", "2024-11-14")}
+              ("2020-12-03", "2021-11-18", "2022-11-17", "2023-11-16", "2024-11-14", "2025-11-13")}
 NEWS_COLUMNS = CONTRACT
 
 

@@ -74,7 +74,7 @@ def cached(path, loader):
     return value
 
 
-def get_day(day):
+def get_day(day, *, root=None):
     def load():
         url = f"{HOST}/sitemap/?year={day.year}&month={day.month}&day={day.day}"
         raw = get(url)
@@ -95,7 +95,7 @@ def get_day(day):
                 matches.append(match)
         return {"day": day.isoformat(), "url": url, "sha256": hashlib.sha256(raw).hexdigest(),
                 "ids": list(dict.fromkeys(ids)), "listed_records": len(ids), "matches": matches}
-    return cached(ROOT / "days" / f"{day}.json.gz", load)
+    return cached((root or ROOT) / "days" / f"{day}.json.gz", load)
 
 
 def title_match(article_id, title):
@@ -107,7 +107,7 @@ def title_match(article_id, title):
     return {"id": article_id, "instruments": instruments, "level": level, "title": title}
 
 
-def get_month(month):
+def get_month(month, *, root=None):
     def load():
         url = f"{HOST}/rss/web_sitemap?q={month.replace('-', '')}"
         raw = get(url)
@@ -122,10 +122,10 @@ def get_month(month):
         if not ids:
             raise ValueError("Empty archive: " + month)
         return {"month": month, "url": url, "ids": ids, "sha256": hashlib.sha256(raw).hexdigest()}
-    return cached(ROOT / "months" / f"{month}.json.gz", load)
+    return cached((root or ROOT) / "months" / f"{month}.json.gz", load)
 
 
-def get_article(article_id):
+def get_article(article_id, *, root=None, first=FIRST, last=LAST):
     def load():
         url = f"{HOST}/news/view/{article_id}"
         raw = get(url)
@@ -142,12 +142,12 @@ def get_article(article_id):
         modified = stamp("dd:modified_time")
         if not published or (modified and modified < published):
             raise ValueError("Unusable publisher metadata " + article_id)
-        if not FIRST.isoformat() <= published[:10] <= LAST.isoformat():
+        if not first.isoformat() <= published[:10] <= last.isoformat():
             return {"id": article_id, "url": url, "published_at": published, "modified_at": None,
                     "outside_window": True, "headline": ""}
         return {"id": article_id, "url": url, "published_at": published, "modified_at": modified,
                 "headline": html.unescape(meta.get("og:title", ""))}
-    return cached(ROOT / "articles" / f"{article_id}.json", load)
+    return cached((root or ROOT) / "articles" / f"{article_id}.json", load)
 
 
 def batch(items, fn):

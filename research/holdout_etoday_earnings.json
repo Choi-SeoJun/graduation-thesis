@@ -1,0 +1,281 @@
+[
+  {
+    "symbol": "005930",
+    "fiscal_quarter": "2024Q4",
+    "official_release_date": "2025-01-08",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250108800024",
+    "article_id": "2435708",
+    "article_url": "https://www.etoday.co.kr/news/view/2435708",
+    "published_at": "2025-01-08T08:40:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-01-08T08:40:00+09:00",
+    "article_body_sha256": "aa105d3684174057255212535e9b0a14fa02d40d419fcf05beaf3fec758ba337",
+    "operating_profit_100m_krw": 65000,
+    "operating_profit_yoy_pct": null,
+    "yoy_status": "not_reported",
+    "earlier_reviews": {}
+  },
+  {
+    "symbol": "005930",
+    "fiscal_quarter": "2025Q1",
+    "official_release_date": "2025-04-08",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250408800003",
+    "article_id": "2459882",
+    "article_url": "https://www.etoday.co.kr/news/view/2459882",
+    "published_at": "2025-04-08T07:44:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-04-08T07:44:00+09:00",
+    "article_body_sha256": "14edb0dc5428400d404d6756f8def6d3f698f361da56c0f77458d53b5a9bfab8",
+    "operating_profit_100m_krw": 66000,
+    "operating_profit_yoy_pct": -0.15,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2459879": {
+        "available_at": "2025-04-08T07:43:00+09:00",
+        "body_sha256": "9cf93fbd792a123a5574a403aeded55d4a3cbe70ba05fe9150e850266a5ff060",
+        "reason": "sales_only"
+      }
+    }
+  },
+  {
+    "symbol": "005930",
+    "fiscal_quarter": "2025Q2",
+    "official_release_date": "2025-07-08",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708800003",
+    "article_id": "2485642",
+    "article_url": "https://www.etoday.co.kr/news/view/2485642",
+    "published_at": "2025-07-08T07:43:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-07-08T07:43:00+09:00",
+    "article_body_sha256": "25b19b4f70f66d0bcf233b0002c46c05758691016a9837487ed2152f9a77a6b1",
+    "operating_profit_100m_krw": 46000,
+    "operating_profit_yoy_pct": -55.9,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {}
+  },
+  {
+    "symbol": "005930",
+    "fiscal_quarter": "2025Q3",
+    "official_release_date": "2025-10-14",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014800003",
+    "article_id": "2514331",
+    "article_url": "https://www.etoday.co.kr/news/view/2514331",
+    "published_at": "2025-10-14T07:41:00+09:00",
+    "modified_at": "2025-10-14T07:51:00+09:00",
+    "available_at": "2025-10-14T07:51:00+09:00",
+    "article_body_sha256": "79ed72c059c650de074e6a2b44ae919ad151807664a7dbaff8c85d1baea7cdf8",
+    "operating_profit_100m_krw": 121000,
+    "operating_profit_yoy_pct": 31,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2514332": {
+        "available_at": "2025-10-14T07:50:00+09:00",
+        "body_sha256": "c063688547a7f2d2fbbd2e07692e159bf00062437c06574cb5b2cb17d401ff39",
+        "reason": "sales_only"
+      }
+    }
+  },
+  {
+    "symbol": "000660",
+    "fiscal_quarter": "2024Q4",
+    "official_release_date": "2025-01-23",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250123800014",
+    "article_id": "2440382",
+    "article_url": "https://www.etoday.co.kr/news/view/2440382",
+    "published_at": "2025-01-23T15:15:00+09:00",
+    "modified_at": "2025-01-24T00:51:00+09:00",
+    "available_at": "2025-01-24T00:51:00+09:00",
+    "article_body_sha256": "7fcf69032f77c0200a850dc7a2b0aa494cd3ebea2059d7aa90c01aa7a3a3d926",
+    "operating_profit_100m_krw": 80828,
+    "operating_profit_yoy_pct": 2235.8,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2440135": {
+        "available_at": "2025-01-23T07:39:00+09:00",
+        "body_sha256": "1dd3aa958853f6ced09b7d25522d58e4c7393221bb7243478cbc1ae71c0ec983",
+        "reason": "scheduled_release"
+      },
+      "2440145": {
+        "available_at": "2025-01-23T08:31:00+09:00",
+        "body_sha256": "d497904b3f70739bbf7a4d02d99c1ee3bdf02d0813e1998fa46f42e1047e5349",
+        "reason": "annual_only"
+      },
+      "2440191": {
+        "available_at": "2025-01-23T10:00:00+09:00",
+        "body_sha256": "9bd11ad179ece5f724ed19f8f608112d96eb24aff41ae4c7f5a8041f30fcd25e",
+        "reason": "no_quarterly_profit"
+      },
+      "2440206": {
+        "available_at": "2025-01-23T10:01:00+09:00",
+        "body_sha256": "fdb8ec7c0be8fb8261d37886b894cce30035855a5b94b6f03fe9ac51eb3e3228",
+        "reason": "no_quarterly_profit"
+      },
+      "2440216": {
+        "available_at": "2025-01-23T13:29:00+09:00",
+        "body_sha256": "4a02b65a6ae32d73d8c7e17c53af2387b0f391331bffb72e7da66a311a4d0954",
+        "reason": "no_quarterly_profit"
+      },
+      "2440221": {
+        "available_at": "2025-01-23T11:21:00+09:00",
+        "body_sha256": "137464a789351b1301c88538d428fd9f8013277c5406d83ce3055c8008978209",
+        "reason": "no_quarterly_profit"
+      },
+      "2440222": {
+        "available_at": "2025-01-23T09:52:00+09:00",
+        "body_sha256": "e2dfd516a23b50f88408a1aac7cb8d809e78135f14ff30882730863fa544c65a",
+        "reason": "annual_profit_only"
+      },
+      "2440235": {
+        "available_at": "2025-01-23T11:12:00+09:00",
+        "body_sha256": "5953d56f1c40da47c0f0c3e6311136a37876d691b7fd9e7ba298a260b6063f75",
+        "reason": "no_quarterly_profit"
+      },
+      "2440250": {
+        "available_at": "2025-01-23T10:17:00+09:00",
+        "body_sha256": "3c9ccc06b575094ab3e63021d2cfd2c9d40aa442b57d9e8a307f7bd18d121d00",
+        "reason": "no_quarterly_profit"
+      },
+      "2440563": {
+        "available_at": "2025-01-23T18:46:00+09:00",
+        "body_sha256": "47b9a355f8960a9e4a80c607a14a6a661d9ffa566c80022664afb2e52680ce7f",
+        "reason": "annual_profit_only"
+      }
+    }
+  },
+  {
+    "symbol": "000660",
+    "fiscal_quarter": "2025Q1",
+    "official_release_date": "2025-04-24",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250424800003",
+    "article_id": "2464841",
+    "article_url": "https://www.etoday.co.kr/news/view/2464841",
+    "published_at": "2025-04-24T07:45:00+09:00",
+    "modified_at": "2025-04-24T07:46:00+09:00",
+    "available_at": "2025-04-24T07:46:00+09:00",
+    "article_body_sha256": "1518fc0e5c0f219965f06c27b1db5915e239cf0624ec9e7411a6f63583bf07b4",
+    "operating_profit_100m_krw": 74405,
+    "operating_profit_yoy_pct": 157.8,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2464836": {
+        "available_at": "2025-04-24T07:34:00+09:00",
+        "body_sha256": "b1ef88c98fa41ac9cc61b63f7a65fc1d7854253a682c0039df59723b759020e2",
+        "reason": "scheduled_release"
+      }
+    }
+  },
+  {
+    "symbol": "000660",
+    "fiscal_quarter": "2025Q2",
+    "official_release_date": "2025-07-24",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250724800001",
+    "article_id": "2490643",
+    "article_url": "https://www.etoday.co.kr/news/view/2490643",
+    "published_at": "2025-07-24T07:37:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-07-24T07:37:00+09:00",
+    "article_body_sha256": "d2e2da01dcf4d279aacc72c74dff1206848c043f62b3ff7e0ce12fd911936352",
+    "operating_profit_100m_krw": 92129,
+    "operating_profit_yoy_pct": 68,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2490633": {
+        "available_at": "2025-07-24T07:31:00+09:00",
+        "body_sha256": "cfbffeecf15dd3ccba3b22167401d55698a7f347d76b7903a89d8775b55e1b0b",
+        "reason": "scheduled_release"
+      }
+    }
+  },
+  {
+    "symbol": "000660",
+    "fiscal_quarter": "2025Q3",
+    "official_release_date": "2025-10-29",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251029800001",
+    "article_id": "2519389",
+    "article_url": "https://www.etoday.co.kr/news/view/2519389",
+    "published_at": "2025-10-29T07:39:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-10-29T07:39:00+09:00",
+    "article_body_sha256": "9240e1a59689021de6df6d0b8f49a3b15e4167bb9c9510b331cf1facab5f9be5",
+    "operating_profit_100m_krw": 113834,
+    "operating_profit_yoy_pct": 62,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2519388": {
+        "available_at": "2025-10-29T07:38:00+09:00",
+        "body_sha256": "1a10b38742f2acf3ef08a5c15960c76d6295ca4bcdda4baf7df82c84487e6773",
+        "reason": "scheduled_release"
+      }
+    }
+  },
+  {
+    "symbol": "035420",
+    "fiscal_quarter": "2024Q4",
+    "official_release_date": "2025-02-07",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250207800003",
+    "article_id": "2443116",
+    "article_url": "https://www.etoday.co.kr/news/view/2443116",
+    "published_at": "2025-02-07T08:31:00+09:00",
+    "modified_at": "2025-02-07T08:38:00+09:00",
+    "available_at": "2025-02-07T08:38:00+09:00",
+    "article_body_sha256": "27e851e00bcbd021b0a4884efe99af52e5af78f23acfcc8eed54966584d8670e",
+    "operating_profit_100m_krw": 5420,
+    "operating_profit_yoy_pct": 33.7,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {
+      "2443092": {
+        "available_at": "2025-02-07T07:42:00+09:00",
+        "body_sha256": "32c80219fddab79b0d55ea40641c879520d2cbec340ec5657590cab2d0998f93",
+        "reason": "scheduled_release"
+      }
+    }
+  },
+  {
+    "symbol": "035420",
+    "fiscal_quarter": "2025Q1",
+    "official_release_date": "2025-05-09",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250509800009",
+    "article_id": "2468869",
+    "article_url": "https://www.etoday.co.kr/news/view/2468869",
+    "published_at": "2025-05-09T08:25:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-05-09T08:25:00+09:00",
+    "article_body_sha256": "8541930f94183c403326335fb22081a817ec5293d6c7040e88432fe54dfe8e89",
+    "operating_profit_100m_krw": 5053,
+    "operating_profit_yoy_pct": 15,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {}
+  },
+  {
+    "symbol": "035420",
+    "fiscal_quarter": "2025Q2",
+    "official_release_date": "2025-08-08",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250808800015",
+    "article_id": "2495308",
+    "article_url": "https://www.etoday.co.kr/news/view/2495308",
+    "published_at": "2025-08-08T08:17:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-08-08T08:17:00+09:00",
+    "article_body_sha256": "8b40b9a0eb796d6775de1d093b8b61ed39eb58a3c13ba77c6661f9d01f0a0d8e",
+    "operating_profit_100m_krw": 5216,
+    "operating_profit_yoy_pct": 10.3,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {}
+  },
+  {
+    "symbol": "035420",
+    "fiscal_quarter": "2025Q3",
+    "official_release_date": "2025-11-05",
+    "official_filing_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251105800024",
+    "article_id": "2522179",
+    "article_url": "https://www.etoday.co.kr/news/view/2522179",
+    "published_at": "2025-11-05T08:25:00+09:00",
+    "modified_at": null,
+    "available_at": "2025-11-05T08:25:00+09:00",
+    "article_body_sha256": "d10c699967b01c0e54f38d1baa5e0fae4093485959c3fef088c0b299969e082d",
+    "operating_profit_100m_krw": 5706,
+    "operating_profit_yoy_pct": 8.6,
+    "yoy_status": "article_rate",
+    "earlier_reviews": {}
+  }
+]

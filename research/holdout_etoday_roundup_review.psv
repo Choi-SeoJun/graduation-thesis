@@ -1,0 +1,30 @@
+article_id|symbol|kind|event_id|report_id|role|counterparty|object|reason
+2437211|000660|signed|SK25-DIT-JAN|SK25-DIT-JAN|buyer|디아이티|1월 205억 공급계약|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2437570|000660|signed|SK25-HANMI-JAN|SK25-HANMI-JAN|buyer|한미반도체|HBM 제조장비 108억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2438004|005930|signed|SAM25-NABLE|SAM25-NABLE|buyer|네이블|CORE 장비 및 유지보수|공시 요약에 양사 실명. 이투데이 적요 금액은 원공시와 달라 제외
+2438385|005930|signed|SAM25-NTELS|SAM25-NTELS|buyer|엔텔스|재난안전망 코어솔루션|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2439653|005930|signed|SAM25-OKINS|SAM25-OKINS|buyer|오킨스전자|반도체 테스트소켓 67억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2442981|005930|exclude||||||이투데이 요약에 삼성전자만 표기. 2월 6일 원공시에는 삼성전자와 중국법인 병기·공급지역 중국으로 본사 물량을 구별할 수 없어 제외
+2446527|005930|signed|SAM25-CNG|SAM25-CNG|buyer|씨앤지하이테크|반도체 장비|공시 요약에 양사 실명. 이투데이 적요 금액은 원공시와 달라 제외
+2454097|000660|signed|SK25-VM-0319|SK25-VM-0319|buyer|브이엠|반도체 제조장비 146억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2457657|000660|signed|SK25-VM-0331|SK25-VM-0331|buyer|브이엠|반도체 제조장비 54억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2458070|000660|signed|SK25-TES-APR|SK25-TES-APR|buyer|테스|반도체 제조장비 138억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2471194|000660|signed|SK25-HANMI-MAY|SK25-HANMI-MAY|buyer|한미반도체|HBM 듀얼 TC본더 그리핀 428억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2471194|000660|signed|SK25-HANWHA-0516|SK25-HANWHA-0516|buyer|한화세미텍|TC본더 385억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2472086|005930|signed|SAM25-YC-MAY|SAM25-YC-MAY|buyer|와이씨|반도체 검사장비 201억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2474907|000660|signed|SK25-WITHTECH-MAY|SK25-WITHTECH-MAY|buyer|위드텍|반도체 장비 45.8억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2474907|000660|signed|SK25-MICRO2NANO|SK25-MICRO2NANO|buyer|마이크로투나노|5월 10억 공급계약|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2477981|005930|signed|SAM25-EXICON-JUN|SAM25-EXICON-JUN|buyer|엑시콘|6월 196억 공급계약|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2478353|000660|signed|SK25-VM-JUN|SK25-VM-JUN|buyer|브이엠|6월 90억 반도체 제조장비|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2479990|005930|signed|SAM25-YC-JUN|SAM25-YC-JUN|buyer|와이씨|반도체 검사장비 294억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2482133|005930|signed|SAM25-HDCLABS|SAM25-HDCLABS|buyer|HDC랩스|디지털시티 건물관리 위탁 349억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2497320|005930|signed|SAM25-SONE|SAM25-SONE|buyer|에스원|삼성전자 용역 1720억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2498681|035420|signed|NAV25-GNC-GENERATOR|NAV25-GNC-GENERATOR|buyer|지엔씨에너지|각 세종 비상용 발전기 627억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2498681|000660|signed|SK25-TES-AUG|SK25-TES-AUG|buyer|테스|반도체 제조장비 135억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2499910|000660|signed|SK25-VM-AUG|SK25-VM-AUG|buyer|브이엠|8월 90억 반도체 장비|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2503654|005930|signed|SAM25-E8|SAM25-E8|buyer|이에이트|디지털트윈 상품 개발 8억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2512035|005930|signed|SAM25-WITHTECH|SAM25-WITHTECH|buyer|위드텍|산업배출가스측정 유지보수|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2519306|005930|signed|SAM25-DONGBU-GOCHANG|SAM25-DONGBU-GOCHANG|buyer|동부건설|고창 CDC 물류창고 신축공사|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2519823|005930|signed|SAM25-EXICON-OCT|SAM25-EXICON-OCT|buyer|엑시콘|10월 204억 공급계약|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2531498|005930|signed|SAM25-JT|SAM25-JT|buyer|제이티|핸들러 공급 179억|공시 요약의 동일 항목에서 공급자와 구매자를 확인
+2536698|005930|signed|SAM25-SDS-DEC|SAM25-SDS-DEC|buyer|삼성SDS|12월 5018억 용역|공시 요약의 동일 항목에서 공급자와 구매자를 확인

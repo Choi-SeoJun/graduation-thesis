@@ -1,0 +1,6 @@
+article_id|symbol|kind|event_id|report_id|role|counterparty|object|reason
+2435995|005930|exclude||||||코오롱글로벌의 803억 평택 1단지 공사가 원공시와 일치하나 이투데이의 해당 항목에 구매자가 표기되지 않음. 별도 삼성전자 항목은 분기 실적임. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250108800326
+2436088|005930|signed|SAM25-NVIDIA-GDDR7|SAM25-NVIDIA-GDDR7|seller|엔비디아|GeForce RTX 50용 GDDR7 초도 공급|엔비디아 CEO와 구매사 설명으로 초도 공급자 확인. HBM3E와 별개
+2439728|005930|signed|SAM25-QUALCOMM-S25|SAM25-QUALCOMM-S25|buyer|퀄컴|갤럭시 S25 시리즈용 스냅드래곤 8 엘리트|갤럭시 S25 시리즈의 신제품 사양 발표로 특정 공급자와 부품이 최종 채택됐음을 확인
+2440041|005930|signed|SAM25-QUALCOMM-S25|SAM25-QUALCOMM-S25|buyer|퀄컴|갤럭시 S25 시리즈용 스냅드래곤 8 엘리트|동일한 1월 23일 제품 공식 발표
+2443800|005930|signed|SAM25-JAEYOUNG-S25|SAM25-JAEYOUNG-S25|buyer|재영솔루텍|갤럭시 S25 시리즈 카메라 액추에이터 채택|부품사가 전 모델 탑재를 직접 발표. 최종 제품에 부품 채택 기준 적용
