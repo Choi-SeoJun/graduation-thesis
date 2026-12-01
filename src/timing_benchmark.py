@@ -107,14 +107,12 @@ def reproduce_reference(sessions, path, published):
     return observed
 
 
-def benchmark(sessions, symbol, year, published):
-    path = RESULTS / "paired-observed/h5" / symbol / str(year) / "market/logistic/ledger.csv"
-    original = reproduce_reference(sessions, path, published)
+def matched_schedules(sessions, original, rng_key):
+    """Compare one verified policy ledger to calendars with its own exposure pattern."""
     if original[-1].shares or not original[-1].terminal:
         raise ValueError("Reference must liquidate at the final open")
     spells = HoldingSpells.from_positions([e.shares > 0 for e in original[:-1]])
-    n_fills = int(published["trades"])
-    rng_key = f"{SEED}:{symbol}:{year}"
+    n_fills = sum(e.filled_qty > 0 for e in original)
     rng = random.Random(rng_key)
     returns, drawdowns = [], []
     unresolved = 0
@@ -124,24 +122,38 @@ def benchmark(sessions, symbol, year, published):
         targets = dict(zip(decisions, positions, strict=True))
         ledger = run_account(sessions, targets)
         if [e.shares > 0 for e in ledger] != positions + [False] or sum(e.filled_qty > 0 for e in ledger) != n_fills:
-            raise ValueError(f"Realized comparator exposure or fills disagree for {symbol}/{year}")
+            raise ValueError(f"Realized comparator exposure or fills disagree for {rng_key}")
         ret, drawdown = performance(ledger)
         returns.append(ret)
         drawdowns.append(drawdown)
         unresolved += ledger[-1].pending_rights > 0
     actual_return, actual_drawdown = performance(original)
     return {
-        "symbol": symbol, "validation_year": year, "model": "logistic", "condition": "market",
-        "horizon": 5, "first_open": sessions[0].day, "terminal_open": sessions[-1].day,
+        "first_open": sessions[0].day, "terminal_open": sessions[-1].day,
         "sessions": len(sessions), "holding_sessions": sum(spells.lengths), "fills": n_fills,
         "long_spell_lengths": "|".join(map(str, spells.lengths)), "first_open_long": int(spells.first_long),
         "terminal_forced_sale": int(spells.last_long), "possible_schedules": spells.possible_schedules(),
-        "draws": DRAWS, "rng_seed": rng_key, "reference_ledger_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "buy_hold_return_pct": published["buy_hold_return_pct"], "buy_hold_max_drawdown_pct": published["buy_hold_max_drawdown_pct"],
+        "draws": DRAWS, "rng_seed": rng_key,
         "observed_pending_rights": original[-1].pending_rights, "draws_with_pending_rights": unresolved,
         **{f"return_{k}": v for k, v in distribution(actual_return, returns).items()},
         **{f"drawdown_{k}": v for k, v in distribution(actual_drawdown, drawdowns, lower_is_better=True).items()},
     }
+
+
+def benchmark(sessions, symbol, year, published):
+    path = RESULTS / "paired-observed/h5" / symbol / str(year) / "market/logistic/ledger.csv"
+    original = reproduce_reference(sessions, path, published)
+    metrics = matched_schedules(sessions, original, f"{SEED}:{symbol}:{year}")
+    # Preserve the published column order for the original supervised study.
+    extra = {"reference_ledger_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+             "buy_hold_return_pct": published["buy_hold_return_pct"],
+             "buy_hold_max_drawdown_pct": published["buy_hold_max_drawdown_pct"]}
+    row = {"symbol": symbol, "validation_year": year, "model": "logistic", "condition": "market", "horizon": 5}
+    for key, value in metrics.items():
+        row[key] = value
+        if key == "rng_seed":
+            row.update(extra)
+    return row
 
 
 def run_stock(symbol):
