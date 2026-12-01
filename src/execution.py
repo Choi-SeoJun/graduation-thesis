@@ -20,7 +20,7 @@ def number(value):
 
 
 def kospi_sell_tax(day):
-    if not 2020 <= day.year <= 2025:
+    if not date(2020, 1, 1) <= day <= date(2026, 9, 30):
         raise ValueError(f"No verified sell-tax rate for {day}")
     return next(rate for start, rate in TAX if start <= day)
 

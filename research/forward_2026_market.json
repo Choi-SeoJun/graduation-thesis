@@ -1,0 +1,73 @@
+{
+  "archive": "https://raw.githubusercontent.com/FinanceData/marcap/3879bfce7a89bcedba3769e97ccf3c42c8913a00/data/marcap-2026.parquet",
+  "archive_sha256": "c9eb3f5c1c586d29a6023db08bc348285110631a7b29cc9ce4f4e2fcaed42aa4",
+  "start": "2026-01-02",
+  "end": "2026-09-30",
+  "sessions": 182,
+  "ohlcv_sha256": {
+    "005930": "357e63043f24dc652007854a082471ba72365bd04f44d01cc35b857e2388e90f",
+    "000660": "93c5fc75b5201d2613a5f5020eea88c9638bfabffca48dc7c6922bb6bb797903",
+    "035420": "714068170ed5c8d6a67eea5b948a3cd3950d73f11006b96ffa0032d566c1141f",
+    "KOSPI": "d7f5f7d57909691457abd09f51c4d44fc39d1f07257a0b0f0481c06e0409c3f0"
+  },
+  "dividends_sha256": "9b056a21c0843d6536d98ecac8f18e7c8732e5243b63b02b4ceaeca475019ef6",
+  "dividend_ex_dates": {
+    "005930": [
+      "2026-03-30",
+      "2026-06-29",
+      "2026-09-29"
+    ],
+    "000660": [
+      "2026-02-26",
+      "2026-05-28",
+      "2026-08-28"
+    ],
+    "035420": [
+      "2026-02-26"
+    ]
+  },
+  "split_counts": {
+    "005930": 0,
+    "000660": 0,
+    "035420": 0
+  },
+  "naver_field_differences": {
+    "005930": {
+      "open": 0,
+      "high": 1,
+      "low": 3,
+      "close": 9,
+      "volume": 0
+    },
+    "000660": {
+      "open": 0,
+      "high": 1,
+      "low": 3,
+      "close": 11,
+      "volume": 0
+    },
+    "035420": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 10,
+      "volume": 0
+    }
+  },
+  "yahoo_close_discrepancy_dates": {
+    "005930": [
+      "2026-03-27",
+      "2026-04-01"
+    ],
+    "000660": [
+      "2026-03-27",
+      "2026-04-01",
+      "2026-06-24"
+    ],
+    "035420": [
+      "2026-03-27",
+      "2026-04-01"
+    ],
+    "KOSPI": []
+  }
+}

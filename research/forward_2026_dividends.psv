@@ -1,0 +1,8 @@
+symbol|ex_date|record_date|amount|announced|pay_date|source|pay_source
+005930|2026-03-30|2026-03-31|372|2026-04-30|2026-05-29|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260430800106|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260430800106
+005930|2026-06-29|2026-06-30|374|2026-07-30|2026-08-28|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730800137|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730800137
+005930|2026-09-29|2026-09-30||||https://www.samsung.com/sec/ir/reports-disclosures/notices/|
+000660|2026-02-26|2026-02-28|1875|2026-01-28|2026-04-24|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128800597|https://dikr.co.kr/stock/000660/
+000660|2026-05-28|2026-05-31|375|2026-04-22|2026-06-30|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260422800788|https://dikr.co.kr/stock/000660/
+000660|2026-08-28|2026-08-31|375|2026-08-07|2026-09-30|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260807800589|https://dikr.co.kr/stock/000660/
+035420|2026-02-26|2026-02-27|2630|2026-02-06|2026-04-14|https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260206800010|https://dikr.co.kr/stock/035420/
