@@ -111,7 +111,7 @@ def panel_fold(rows, year, horizon, price_only=False, complete_news_only=False):
     return train, decisions
 
 
-def supervised(train, decisions, name, columns, horizon):
+def fit_supervised(train, name, columns, horizon, *, n_jobs=-1):
     from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
@@ -123,7 +123,7 @@ def supervised(train, decisions, name, columns, horizon):
     if name == "logistic":
         model = make_pipeline(StandardScaler(), LogisticRegression(C=1, max_iter=1000, random_state=11))
     elif name == "forest":
-        model = RandomForestClassifier(n_estimators=300, max_depth=4, min_samples_leaf=20, random_state=11, n_jobs=-1)
+        model = RandomForestClassifier(n_estimators=300, max_depth=4, min_samples_leaf=20, random_state=11, n_jobs=n_jobs)
     elif name == "boosting":
         model = GradientBoostingClassifier(
             loss="log_loss", n_estimators=100, learning_rate=.05, max_depth=2, min_samples_leaf=20,
@@ -132,6 +132,11 @@ def supervised(train, decisions, name, columns, horizon):
     else:
         raise ValueError(name)
     model.fit([values(r, columns) for r in train], target)
+    return model
+
+
+def supervised(train, decisions, name, columns, horizon):
+    model = fit_supervised(train, name, columns, horizon)
     probabilities = model.predict_proba([values(r, columns) for r in decisions])[:, 1]
     return {date.fromisoformat(r["date"]): float(p) for r, p in zip(decisions, probabilities)}
 
@@ -183,7 +188,7 @@ class Transition:
     steps: int
 
 
-def exploration(sessions, by_day, seed, price_only=False, complete_news_only=False):
+def exploration(sessions, by_day, seed, price_only=False, complete_news_only=False, *, reward_log=math.log):
     """One continuous historical account from cash. Collapse mandatory holds in gaps."""
     rng = random.Random(seed)
     choices = {}
@@ -194,7 +199,7 @@ def exploration(sessions, by_day, seed, price_only=False, complete_news_only=Fal
             choices[decision] = bool(rng.getrandbits(1))
     ledger = run_account(sessions, choices)
     before = [10_000_000.] + [float(e.booked_equity) for e in ledger[:-1]]
-    rewards = [math.log(float(e.booked_equity) / v) for e, v in zip(ledger, before)]
+    rewards = [reward_log(float(e.booked_equity) / v) for e, v in zip(ledger, before)]
     starts = [i for i, e in enumerate(ledger) if e.decision_day in choices and not e.terminal]
     transitions = []
     for k, i in enumerate(starts):
@@ -206,7 +211,8 @@ def exploration(sessions, by_day, seed, price_only=False, complete_news_only=Fal
     return transitions
 
 
-def q_scores(sessions, by_day, transitions, decisions, columns, seed):
+def fit_action_values(sessions, by_day, transitions, columns, seed, *, on_iteration=None):
+    """Return both final forests so the action gap can be explained out of sample."""
     import numpy as np
     from sklearn.ensemble import ExtraTreesRegressor
 
@@ -235,6 +241,13 @@ def q_scores(sessions, by_day, transitions, decisions, columns, seed):
             model.fit(xs[action], y)
             fitted.append(model)
         estimators = fitted
+        if on_iteration is not None:
+            on_iteration(iteration + 1, estimators)
+    return estimators
+
+
+def q_scores(sessions, by_day, transitions, decisions, columns, seed):
+    estimators = fit_action_values(sessions, by_day, transitions, columns, seed)
     dates = [date.fromisoformat(row["date"]) for row in decisions]
     result = {}
     for holding in (False, True):

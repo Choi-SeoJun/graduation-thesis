@@ -8,7 +8,7 @@
 
 ## 추가 검증 결과
 
-논문 Ⅳ장 6~8절에 사후 검증을 추가했다. 2022~2024년은 매년 독립 평가했고 2025년은 연간, 2026년은 1~3분기 연속 계좌다. 기존 5거래일 전망과 55% 매수·45% 매도 규칙을 주 분석으로 유지했다.
+논문 Ⅳ장 6~11절에 사후 검증을 추가했다. 2022~2024년은 매년 독립 평가했고 2025년은 연간, 2026년은 1~3분기 연속 계좌다. 기존 5거래일 전망과 55% 매수·45% 매도 규칙을 주 분석으로 유지했다.
 
 | 분석 | 확인한 결과 | 자료 |
 | --- | --- | --- |
@@ -16,10 +16,20 @@
 | 직전 60거래일 코스피 추세 | ±5% 기준 2025년 상승 추세 164일에 세 종목 모두 로지스틱 일평균 수익률이 단순 보유보다 낮았다. 하락 추세는 6일뿐이었다. | [종목별 국면과 일평균 수익률](research/robust_regimes.csv) |
 | 날짜를 맞춘 원형 블록 부트스트랩 | 2025년과 2026년의 18개 비교 중 95% 구간 전체가 양수인 경우는 5·10·20일 블록에서 모두 없었다. | [구간 135개](research/robust_bootstrap.csv) |
 | FQI 시드 30개 | 2026년 NAVER의 보유 대비 성과는 15회 우위, 2회 동률, 13회 열위였다. | [450개 계좌](research/robust_seeds.csv) · [분포와 승률](research/robust_seeds_summary.csv) · [상자그림](논문/그림/강화학습-시드분포.png) |
+| 위험조정 성과 | 2026년 1~3분기 FQI가 매수 후 보유를 앞선 종목은 샤프 2개, 소르티노 3개, 칼마 1개였다. 2025년에는 세 지표 모두 0개였다. | [전략별](research/risk_adjusted.csv) · [FQI 시드별](research/risk_adjusted_fqi.csv) |
+| 지도학습 판단 근거 | 14개 계좌의 3,028개 예측과 주문을 대조했다. SK하이닉스 두 모형은 당일 계약 입력이 모두 0이었으나 45% 매도선 양쪽으로 갈렸다. | [일별 분해](research/decision_explanations.csv) · [변수별 요약](research/decision_explanations_summary.csv) · [회귀계수](research/decision_explanations_coefficients.csv) · [재현 확인](research/decision_explanations_audit.csv) |
+| 강화학습 판단 근거 | Windows 30개 계좌에서 강제 청산을 제외한 636건의 체결을 분석했다. 가장 크게 작용한 변수는 삼성전자 5일 수익률, SK하이닉스 이평선 괴리율, NAVER 코스피 수익률이었다. | [행동가치 차이](research/fqi_explanations.csv) · [변수별 요약](research/fqi_explanations_summary.csv) · [재현 확인](research/fqi_explanations_audit.csv) |
+| 환경별 재현성 | Ubuntu와 Windows 75쌍 중 52쌍에서 행동가치가 달랐고 32쌍에서 주문과 수익률이 달랐다. | [최초 불일치](research/fqi_divergence.csv) · [로그 계산 변경](research/fqi_divergence_log.csv) · [보상 한 건씩 변경](research/fqi_divergence_single.csv) · [반복별 분기](research/fqi_divergence_trace.csv) |
 
 국면별 수익률과 부트스트랩은 원래 Ubuntu FQI 5개 시드의 검증된 일별 장부를 썼다. 국면은 주문 전날까지의 코스피 수익률로 구분하고 ±3·5·7%에서 각각 집계했다. 부트스트랩은 연도와 블록 길이별로 10,000회씩 날짜를 공통 추출했다. 시드별 복리수익률을 구한 뒤 중앙값과 매수 후 보유의 차이를 계산했다. 구간은 적합된 정책의 실현 경로에 조건부이며 다중비교 보정은 적용하지 않았다.
 
-추가 학습은 Windows에서 기존 11·23·37·53·71과 101~125를 모두 실행했다. 기존 Ubuntu와 동일한 시드 75개 중 수익률이 달라진 경우는 개발기 17개, 2025년 6개, 2026년 9개였다. 이전 Windows 개발 계좌 45개의 수익률·낙폭·체결 수는 모두 재현됐다. 환경 간 차이의 원인은 미확정이다. [기존 시드 대조표](research/robust_seeds_comparison.csv)
+추가 학습은 Windows에서 기존 11·23·37·53·71과 101~125를 모두 실행했다. 기존 Ubuntu와 동일한 시드 75개 중 수익률이 달라진 경우는 개발기 17개, 2025년 6개, 2026년 9개였다. 이전 Windows 개발 계좌 45개의 수익률·낙폭·체결 수는 모두 재현됐다. [기존 시드 대조표](research/robust_seeds_comparison.csv)
+
+### 표 13~17을 읽는 법
+
+- **위험조정 성과**는 최초 자금부터 청산일까지 현금 보유일도 포함한다. 무위험·목표 수익률은 0, 연환산은 252거래일 기준이다. 샤프 분모는 일별 표본표준편차, 소르티노 분모는 음수만 남기고 양수를 0으로 바꾼 전체 일별 수익률의 제곱평균제곱근이다. 칼마는 연환산 복리수익률을 기간 최대낙폭으로 나눴다. 원래 Ubuntu 다섯 계좌에서 각 지표의 중앙값을 따로 구했다. 2023년 삼성전자·SK하이닉스의 시드 23은 현금만 보유해 분모가 0인 지표와 해당 중앙값을 비웠다. 연환산 값은 관측 구간의 비교용이다.
+- **기여도**는 로지스틱의 로그오즈, 랜덤포레스트의 상승 확률, FQI의 주식 가치와 현금 가치 차이로 단위가 다르다. [나무 모형의 SHAP 계산](src/tree_attribution.py)은 분기별 학습 가중치를 이용한다. CSV는 원단위이며 표 15의 RF는 100배, FQI와 표 17은 10,000배다. 지도학습 시장 조건의 [왕복 거래](research/decision_explanations_trades.csv) 43건은 이익 23건, 손실 20건이다. [손익별 매수 기여도](research/decision_explanations_outcomes.csv)는 비용을 차감하고 배당은 제외했으며 기말 청산 6건을 포함한다. 모형이 어떤 신호를 냈는지 설명하는 수치로, 수익에 대한 인과효과를 나타내지 않는다.
+- **계산 민감도**는 Windows에서 같은 자산비율에 자연로그를 적용하는 연산만 바꿨다. 기존 계산으로 75개 Windows 계좌의 행동가치를 모두 재현했다. 십진 유효숫자 28자리로 로그를 구해 다시 부동소수점으로 변환하자 수익률이 Ubuntu와 일치한 경우가 43쌍에서 61쌍으로 늘었다. 기존 불일치 22쌍이 일치하고 기존 일치 4쌍은 달라졌다. 2026년 NAVER 시드 23에서는 보상 네 건의 차이가 세 번째 반복부터 분기에 영향을 주었다. `decimal_case`는 이 사례의 Ubuntu 행동가치 364개를 재현한 Windows 진단 실행이며 표 15와 주 분석에는 포함하지 않았다. 서버의 원래 중간 연산 기록이 없어 환경별 차이 전체를 이 원인으로 확정할 수 없다.
 
 ### 추가 검증 재현
 
@@ -31,9 +41,13 @@ python -m src.robust_regimes
 python -m src.robust_bootstrap
 python -m src.robust_seeds --train --workers 8
 python -m src.robust_seeds --verify-windows
+python -m src.risk_adjusted
+python -m src.explain_decisions
+python -m src.fqi_divergence --workers 4
+python -m src.explain_fqi --workers 3
 ```
 
-마지막 명령은 Windows 실행 결과를 Git 이력의 이전 개발 계좌와 대조한다. `14c7923` 커밋이 포함된 저장소가 필요하다.
+`--verify-windows`는 Windows 실행 결과를 Git 이력의 이전 개발 계좌와 대조한다. `14c7923` 커밋이 포함된 저장소가 필요하다. 마지막 두 명령은 Windows 추가 학습 원장과 같은 수치 연산 환경을 전제로 한다. 일치하지 않는 재학습 결과를 기존 계좌의 판단으로 해석하지 않도록 원장의 행동가치와 다르면 중단한다.
 
 ## 무엇을 비교하나
 
